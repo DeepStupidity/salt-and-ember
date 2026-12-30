@@ -224,23 +224,23 @@
       "640": {
         "width": 640,
         "height": 640,
-        "avifBytes": 3368,
-        "webpBytes": 3526
+        "avifBytes": 42074,
+        "webpBytes": 58828
       },
       "1280": {
         "width": 1280,
         "height": 1280,
-        "avifBytes": 8202,
-        "webpBytes": 9254
+        "avifBytes": 139895,
+        "webpBytes": 181030
       },
       "1920": {
         "width": 1920,
         "height": 1920,
-        "avifBytes": 14695,
-        "webpBytes": 17098
+        "avifBytes": 243040,
+        "webpBytes": 292442
       }
     },
-    "lqip": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAAAQAwCdASoYABgAPt1kp1ArpaMiqAqpcBuJZwDE2BcFRAAA/u/owjAo4mrAUuqIv+L3lJ/wqWAwAAAA"
+    "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAwCdASoYABgAPt1epEyopSOiMBgMARAbiWcAw6wW7JJkJbfv6QAAAP7t5ZyVnBH3Q3hq4cu8XdAAF5SoBfH5ZhtEJN3OBMrpQadNGXkThHMgAAA="
   },
   "plate-02": {
     "name": "plate-02",
@@ -251,23 +251,23 @@
       "640": {
         "width": 640,
         "height": 640,
-        "avifBytes": 4528,
-        "webpBytes": 5050
+        "avifBytes": 44231,
+        "webpBytes": 61808
       },
       "1280": {
         "width": 1280,
         "height": 1280,
-        "avifBytes": 10616,
-        "webpBytes": 12754
+        "avifBytes": 141511,
+        "webpBytes": 186354
       },
       "1920": {
         "width": 1920,
         "height": 1920,
-        "avifBytes": 18526,
-        "webpBytes": 22448
+        "avifBytes": 243527,
+        "webpBytes": 298048
       }
     },
-    "lqip": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACwAwCdASoYABgAPtFaokyoJaMiN/VYAQAaCWUAwcwQ7/UEb8OzAAD+8MY1L6z/gt4B+UPjZ+FC1tGNd6/VyZrBfK7OXDfke2sdsDBsP52jeYDUygOAAA=="
+    "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACQBACdASoYABgAPt1gp00opaOiMAgBEBuJZwC90CHfB5sm0v8Bc7A8paMKzAAA/rmx/4wfJVU6VFPPlBdL3o4d7YbEWeehP+zrpo0fbcYpZWzMXbuEDARoAAA="
   },
   "plate-03": {
     "name": "plate-03",
@@ -278,23 +278,23 @@
       "640": {
         "width": 640,
         "height": 640,
-        "avifBytes": 5343,
-        "webpBytes": 6830
+        "avifBytes": 48861,
+        "webpBytes": 73100
       },
       "1280": {
         "width": 1280,
         "height": 1280,
-        "avifBytes": 12970,
-        "webpBytes": 17138
+        "avifBytes": 149328,
+        "webpBytes": 204906
       },
       "1920": {
         "width": 1920,
         "height": 1920,
-        "avifBytes": 22475,
-        "webpBytes": 29428
+        "avifBytes": 253413,
+        "webpBytes": 334574
       }
     },
-    "lqip": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQBACdASoYABgAPtFaokyoJaMiN/VYAQAaCWUAwNwQ7/UIwilyEnL0gAD+8MY1L6rsO/heoi2QwQnOJ5jEQ1bbG7YGDYe94oyMm2BfHKAAAA=="
+    "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACwBACdASoYABgAPt1ip04opaOiMBgIARAbiWMAsR9kAaoEoQqivAbGKNcO8/FUAP65sf+MBeG0fdPmo2EaynNgmayzi+VIdA3VYkoL8IItRBhymn+JdAjNaARKIAAA"
   },
   "plate-04": {
     "name": "plate-04",
@@ -305,23 +305,23 @@
       "640": {
         "width": 640,
         "height": 640,
-        "avifBytes": 5559,
-        "webpBytes": 7004
+        "avifBytes": 49341,
+        "webpBytes": 73758
       },
       "1280": {
         "width": 1280,
         "height": 1280,
-        "avifBytes": 13365,
-        "webpBytes": 17008
+        "avifBytes": 150694,
+        "webpBytes": 205660
       },
       "1920": {
         "width": 1920,
         "height": 1920,
-        "avifBytes": 22973,
-        "webpBytes": 29108
+        "avifBytes": 254135,
+        "webpBytes": 329654
       }
     },
-    "lqip": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACwAwCdASoYABgAPtFaokyoJSMiN/VYAQAaCWUAsOwQ7/UIuURKwAD+8MY1L6rqUASfUJ3dTmzVkvb6nfItkgWaUvpBzqosWlzcTQc3sQy9+cN2TwAAAA=="
+    "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADQBACdASoYABgAPt1gqE4opaQiMBgIARAbiWMAsOwQ723byrnFlmuLEku1fu1QAAD+ubH/jDFlVWjGeCDU7BHcSZe+3Tlp8RGEPrvQI6Ka1k3SLr3rXwuuYrv+z1sAAAA="
   },
   "plate-05": {
     "name": "plate-05",
@@ -332,23 +332,23 @@
       "640": {
         "width": 640,
         "height": 640,
-        "avifBytes": 6023,
-        "webpBytes": 7386
+        "avifBytes": 50277,
+        "webpBytes": 75822
       },
       "1280": {
         "width": 1280,
         "height": 1280,
-        "avifBytes": 14430,
-        "webpBytes": 18106
+        "avifBytes": 152661,
+        "webpBytes": 209726
       },
       "1920": {
         "width": 1920,
         "height": 1920,
-        "avifBytes": 24450,
-        "webpBytes": 30638
+        "avifBytes": 257071,
+        "webpBytes": 333974
       }
     },
-    "lqip": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACwAwCdASoYABgAPtFaokyoJSMiN/VYAQAaCWUAsOwQ7/UIuURKwAD+8MY1L6rqUASfUJ3dTmzVkvb6nfItkgWaUvpBzqosWlzcTQc3sQy9+cN2TwAAAA=="
+    "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACwBACdASoYABgAPt1cqU6opKOiMBgIARAbiWMArAAPRz7z+GF6BKQEQtEQlfyAAP65/AuOc0I4Z+sAHto4Dp4U71gJUVviv+ABchuWYKykQAdYOYvnwsT2/Lh5AAAA"
   },
   "plate-06": {
     "name": "plate-06",
@@ -359,23 +359,23 @@
       "640": {
         "width": 640,
         "height": 640,
-        "avifBytes": 6506,
-        "webpBytes": 7860
+        "avifBytes": 51694,
+        "webpBytes": 77838
       },
       "1280": {
         "width": 1280,
         "height": 1280,
-        "avifBytes": 15482,
-        "webpBytes": 19098
+        "avifBytes": 155680,
+        "webpBytes": 214296
       },
       "1920": {
         "width": 1920,
         "height": 1920,
-        "avifBytes": 26346,
-        "webpBytes": 32078
+        "avifBytes": 261019,
+        "webpBytes": 342466
       }
     },
-    "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAwCdASoYABgAPtFaokyoJSMiN/VYAQAaCWUAwcwQ7/UIuUH6AAD+8MY1L6rqUDQ63yGosCC30LslNzu/j7YnEJTB3dZLR4Vy5BVUySDx36HIgAA="
+    "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABwBACdASoYABgAPt1gqE4opaQiMBgIARAbiWMAsR8OgjeGZgh1j04GDhwhQAD+7IxNI3/62f/DUVv4cFy27goua7tR05QlXJcFaouKmsZPZBBazk70KVAg8GhsQssuhJHQAAAA"
   },
   "plate-07": {
     "name": "plate-07",
@@ -386,23 +386,23 @@
       "640": {
         "width": 640,
         "height": 640,
-        "avifBytes": 6741,
-        "webpBytes": 8186
+        "avifBytes": 50908,
+        "webpBytes": 76762
       },
       "1280": {
         "width": 1280,
         "height": 1280,
-        "avifBytes": 16384,
-        "webpBytes": 20016
+        "avifBytes": 152550,
+        "webpBytes": 215424
       },
       "1920": {
         "width": 1920,
         "height": 1920,
-        "avifBytes": 27692,
-        "webpBytes": 33120
+        "avifBytes": 255479,
+        "webpBytes": 338040
       }
     },
-    "lqip": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAwBACdASoYABgAPtVYokyoJSMiN/VYAQAaiWUAx+QQ72uY1MrXxtmRPAAA/vDQivt31W4vzQwb3jY9tQo1jJ7S8hrvNwqPiNSlFLKhdAAAAA=="
+    "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAACwBACdASoYABgAPs1SokynpKMiN/qoAPAZiUAWI+X4Z9z9cQJfarmU75lmfgAAAP7LxCjK5QIntGO33/wIq58avFF/V2DuE94StW3tR13oDPhK2au75Zgy3nbHnx7STb5YU4AfaSAAAA=="
   },
   "plate-08": {
     "name": "plate-08",
@@ -413,23 +413,23 @@
       "640": {
         "width": 640,
         "height": 640,
-        "avifBytes": 7191,
-        "webpBytes": 8790
+        "avifBytes": 52739,
+        "webpBytes": 80232
       },
       "1280": {
         "width": 1280,
         "height": 1280,
-        "avifBytes": 17503,
-        "webpBytes": 21050
+        "avifBytes": 160125,
+        "webpBytes": 226672
       },
       "1920": {
         "width": 1920,
         "height": 1920,
-        "avifBytes": 29327,
-        "webpBytes": 35032
+        "avifBytes": 268307,
+        "webpBytes": 358112
       }
     },
-    "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAwBACdASoYABgAPsVQn0ynpKKiN+gA8BiJZwC7ADJQY/eY1t/BmZqyrIAA/vDF2WcunVx9j5NRwhyU1hExDcnv5SaLDQ6fe6jqsBV3N3m9t7kUBRZrAAAA"
+    "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAQBQCdASoYABgAPtlcp0yoJSOiMBgMAQAbCWMAuwAQ76jUysaRC0AJ3SiGRZgkB1KAAP7LwNuyeD4oiMXsf+CL+wyYu25CsSr/u5OdKYO/OiiwsstzgbZP7+mZf4Uiuv9mznpSLkSAAA=="
   },
   "room-1": {
     "name": "room-1",
@@ -511,6 +511,60 @@
       }
     },
     "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAwBQCdASoYABgAPtFSpkyoJKOiN/qoAQAaCWUAnQAh35NY2YsO7Ao3nCwgNK159N0MYAD+3RAoDcG1wRulqrixbwPgHtB6pOfWcyJqOTHVoD3KCxDk6XXapIPxmhuZHw6USRCMEPwyDwAA"
+  },
+  "room-4": {
+    "name": "room-4",
+    "width": 1280,
+    "height": 1707,
+    "ratio": "3/4",
+    "sizes": {
+      "640": {
+        "width": 640,
+        "height": 853,
+        "avifBytes": 28967,
+        "webpBytes": 36164
+      },
+      "1280": {
+        "width": 1280,
+        "height": 1707,
+        "avifBytes": 80542,
+        "webpBytes": 83620
+      },
+      "1920": {
+        "width": 1920,
+        "height": 2560,
+        "avifBytes": 142383,
+        "webpBytes": 148876
+      }
+    },
+    "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADQBACdASoYACAAPsFQn0ynpKKiN+gA8BgJYwDImDK3tIJHj4lAm/v6QXzyyNyRAAD+7vAPcD7Alg/SCsr01P3ciPcZOjXq99ojKgTRt9QKHpY2ka58bFYGRdhmtiJOwnhJ/3uQPFo9gwIqYsfnkHAAAAA="
+  },
+  "room-5": {
+    "name": "room-5",
+    "width": 1280,
+    "height": 720,
+    "ratio": "16/9",
+    "sizes": {
+      "640": {
+        "width": 640,
+        "height": 360,
+        "avifBytes": 19797,
+        "webpBytes": 26148
+      },
+      "1280": {
+        "width": 1280,
+        "height": 720,
+        "avifBytes": 59978,
+        "webpBytes": 69160
+      },
+      "1920": {
+        "width": 1920,
+        "height": 1080,
+        "avifBytes": 104628,
+        "webpBytes": 109222
+      }
+    },
+    "lqip": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAwCdASoYAA4APt1cp00opSOiMAgBEBuJZQCdMoADTdh3VQ18dBAAAP70I35aAf1r0n6pLbcRvbTT2V5X7BbUjiNdi5OY5AA="
   },
   "story-hands": {
     "name": "story-hands",
