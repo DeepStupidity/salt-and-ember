@@ -152,7 +152,6 @@
 .field__optional {
   text-transform: none;
   letter-spacing: 0.04em;
-  opacity: 0.78;
 }
 
 .field input,

@@ -178,6 +178,12 @@ textarea {
   padding-inline: var(--gutter);
 }
 
+@media (min-width: 1024px) and (max-width: 1620px) {
+  .container {
+    padding-right: clamp(5.5rem, 7vw, 7rem);
+  }
+}
+
 .section-rule {
   border-top: 1px solid var(--rule);
 }
