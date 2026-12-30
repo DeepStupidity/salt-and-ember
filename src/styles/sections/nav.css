@@ -122,13 +122,16 @@
   pointer-events: none;
   transition:
     opacity var(--dur-med) var(--ease-editorial),
-    visibility var(--dur-med) var(--ease-editorial);
+    visibility 0s linear var(--dur-med);
 }
 
 .mobile-drawer.is-open {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
+  transition:
+    opacity var(--dur-med) var(--ease-editorial),
+    visibility 0s;
 }
 
 .mobile-drawer__close {
