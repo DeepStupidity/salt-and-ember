@@ -6,6 +6,8 @@ import { initHero } from './modules/hero.js';
 import { initPlate } from './modules/plate.js';
 import { initReveals } from './modules/reveals.js';
 import { initRail } from './modules/rail.js';
+import { initMenu } from './modules/menu.js';
+import { initForm } from './modules/form.js';
 
 document.documentElement.classList.add('js');
 
@@ -80,6 +82,8 @@ initPlate({
   },
 });
 
+initMenu();
+initForm();
 initReveals({ reducedMotion });
 railApi = initRail({ scrollToTarget });
 
