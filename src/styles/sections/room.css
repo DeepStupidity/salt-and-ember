@@ -1,0 +1,152 @@
+/* Section 5: The Room (asymmetric 5-image editorial grid, §3) */
+.room {
+  padding-block: var(--section-pad);
+}
+
+.room__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.room__sub {
+  color: var(--ash);
+  max-width: 36ch;
+}
+
+.room__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(1rem, 2.2vw, 2rem);
+  align-items: start;
+}
+
+.room__item {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-img);
+}
+
+.room__media {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--soot);
+  border-radius: var(--radius-img);
+}
+
+.room__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.room__caption {
+  margin-top: 0.65rem;
+  font-size: var(--text-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ash);
+}
+
+/* Asymmetric editorial grid proportions (§6 ratios: 3:4, 4:3, 1:1, 3:4, 16:9) */
+.room__item--1 {
+  grid-column: 1 / 6;
+}
+.room__item--1 .room__media {
+  aspect-ratio: 3 / 4;
+}
+
+.room__item--2 {
+  grid-column: 6 / 13;
+  margin-top: clamp(0rem, 5vw, 4.5rem);
+}
+.room__item--2 .room__media {
+  aspect-ratio: 4 / 3;
+}
+
+.room__item--3 {
+  grid-column: 2 / 7;
+  margin-top: clamp(0rem, 2vw, 1.5rem);
+}
+.room__item--3 .room__media {
+  aspect-ratio: 1 / 1;
+}
+
+.room__item--4 {
+  grid-column: 8 / 13;
+  margin-top: clamp(-2rem, -3vw, 0rem);
+}
+.room__item--4 .room__media {
+  aspect-ratio: 3 / 4;
+}
+
+.room__item--5 {
+  grid-column: 1 / 13;
+  margin-top: clamp(0.5rem, 2vw, 1.5rem);
+}
+.room__item--5 .room__media {
+  aspect-ratio: 16 / 9;
+}
+
+/* §10 Fallback architectural --soot gradient plate for quota-deferred shots */
+.room__fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  background:
+    radial-gradient(ellipse at 72% 38%, rgba(210, 96, 47, 0.14) 0%, rgba(36, 30, 26, 0) 62%),
+    linear-gradient(155deg, #2A231E 0%, var(--soot) 48%, #1A1512 100%);
+  border: 1px solid var(--rule);
+}
+
+.room__fallback--wide {
+  background:
+    radial-gradient(ellipse at 65% 55%, rgba(240, 163, 94, 0.12) 0%, rgba(36, 30, 26, 0) 58%),
+    linear-gradient(125deg, #1E1915 0%, var(--soot) 52%, #181310 100%);
+}
+
+.room__fallback-code {
+  font-size: var(--text-label);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ember);
+}
+
+.room__fallback-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.375rem, 2.6vw, 2.25rem);
+  line-height: 1.2;
+  color: var(--bone);
+  max-width: 24ch;
+}
+
+.room__fallback-note {
+  font-size: var(--text-small);
+  color: var(--ash);
+  max-width: 40ch;
+}
+
+@media (max-width: 767px) {
+  .room__grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .room__item--1,
+  .room__item--2,
+  .room__item--3,
+  .room__item--4,
+  .room__item--5 {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+}

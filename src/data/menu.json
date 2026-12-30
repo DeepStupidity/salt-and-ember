@@ -1,0 +1,55 @@
+{
+  "currency": "€",
+  "footnote": "Tell us about allergies. We'll cook around them.",
+  "groups": [
+    {
+      "id": "snacks",
+      "label": "Snacks",
+      "image": "menu-dish-1",
+      "imageAlt": "Blistered fire-grilled flatbread on dark ceramic beside whipped cod roe with olive oil and flaky salt",
+      "imageCaption": "Fire flatbread, whipped cod roe",
+      "items": [
+        { "name": "Fire flatbread, whipped cod roe", "price": "9" },
+        { "name": "Smoked almonds, rosemary", "price": "5" },
+        { "name": "Oysters, burnt-lemon mignonette", "price": "4 each" }
+      ]
+    },
+    {
+      "id": "fire",
+      "label": "From the Fire",
+      "image": "menu-dish-3",
+      "imageAlt": "Fire-roasted half chicken with burnished crisp skin, blistered garlic and thyme on a dark oak board",
+      "imageCaption": "Half chicken, garlic & thyme",
+      "items": [
+        { "name": "Ember-roasted hake, smoked butter, leeks", "price": "28" },
+        { "name": "Half chicken, garlic & thyme", "price": "26" },
+        { "name": "Dry-aged ribeye 400g, bone-marrow butter", "price": "48" },
+        { "name": "Whole celeriac, hazelnut, brown butter", "dietary": "v", "price": "22" }
+      ]
+    },
+    {
+      "id": "sides",
+      "label": "Sides",
+      "image": "menu-dish-2",
+      "imageAlt": "Deeply charred wedge of pointed cabbage glazed with brown butter and herbs on matte stoneware",
+      "imageCaption": "Charred cabbage, brown butter",
+      "items": [
+        { "name": "Charred cabbage", "price": "8" },
+        { "name": "Potatoes in beef fat", "price": "7" },
+        { "name": "Bitter leaves, aged vinegar", "price": "7" }
+      ]
+    },
+    {
+      "id": "sweet",
+      "label": "Sweet",
+      "image": "menu-dish-4",
+      "imageAlt": "Slice of caramelized burnt honey tart with a quenelle of cool crème fraîche on a matte black plate",
+      "imageCaption": "Burnt honey tart, crème fraîche",
+      "items": [
+        { "name": "Burnt honey tart", "price": "10" },
+        { "name": "Ember-baked apple, cream", "price": "9" },
+        { "name": "Cheese from the cart", "price": "14" }
+      ]
+    }
+  ]
+}

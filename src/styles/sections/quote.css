@@ -1,0 +1,89 @@
+/* Section 6: Chef Quote (~80svh, scroll-linked word highlight, §3, §7) */
+.quote-section {
+  min-height: 80svh;
+  padding-block: var(--section-pad);
+  display: flex;
+  align-items: center;
+}
+
+.quote__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: center;
+}
+
+.quote__portrait {
+  position: relative;
+}
+
+.quote__portrait img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.quote__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.quote__text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(2rem, 4.6vw, 4.125rem);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: var(--bone);
+  max-width: 20ch;
+}
+
+/* Words start visible (bone) without JS; JS wraps & dims to ash before highlighting */
+.quote__word {
+  display: inline-block;
+  color: var(--bone);
+  transition: color 120ms linear;
+}
+
+.js-quote-scrub .quote__word {
+  color: var(--ash);
+}
+
+.quote__word.is-lit {
+  color: var(--bone);
+}
+
+.quote__cite {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-style: normal;
+  font-size: var(--text-small);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ash);
+}
+
+.quote__cite::before {
+  content: '';
+  width: 2.25rem;
+  height: 1px;
+  background-color: var(--ember);
+}
+
+@media (max-width: 900px) {
+  .quote-section {
+    min-height: auto;
+  }
+
+  .quote__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quote__portrait {
+    max-width: 22rem;
+  }
+}

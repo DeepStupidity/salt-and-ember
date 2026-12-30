@@ -1,0 +1,298 @@
+/* Section 3: The Plate (§5) */
+/* Default (No-JS & prefers-reduced-motion): vertical stacked recipe-card layout */
+.plate {
+  padding-block: var(--section-pad);
+  background-color: var(--char);
+}
+
+.plate__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.plate__intro {
+  max-width: 38ch;
+  color: var(--ash);
+}
+
+/* Stacked No-JS / reduced-motion list */
+.plate__stacked {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.plate__card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.plate__card-media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background-color: var(--soot);
+  overflow: hidden;
+  border-radius: var(--radius-img);
+}
+
+.plate__card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.plate__card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.plate__card-step {
+  font-size: var(--text-label);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ember);
+  font-variant-numeric: tabular-nums;
+}
+
+.plate__card-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--bone);
+}
+
+.plate__card-desc {
+  color: var(--ash);
+  font-size: var(--text-body);
+}
+
+/* Interactive pinned layout (enabled ONLY when JS adds .js-plate and reduced-motion is off) */
+.plate__pin-stage {
+  display: none;
+}
+
+.js-plate .plate__stacked {
+  display: none;
+}
+
+.js-plate .plate {
+  padding-block: 0;
+}
+
+.js-plate .plate__header--static {
+  display: none;
+}
+
+.js-plate .plate__pin-stage {
+  display: block;
+  min-height: 100svh;
+  background-color: var(--char);
+}
+
+.plate__stage-inner {
+  min-height: 100svh;
+  padding-block: calc(var(--nav-height) + 1.5rem) 2rem;
+  display: grid;
+  grid-template-columns: minmax(0, 40%) minmax(0, 60%);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: center;
+}
+
+.plate__copy-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: min(64svh, 540px);
+}
+
+.plate__stage-top {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.plate__counter {
+  font-size: var(--text-label);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--glow);
+  font-variant-numeric: tabular-nums;
+}
+
+.plate__captions {
+  position: relative;
+  min-height: 11.5rem;
+}
+
+.plate__caption-item {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+  opacity: 0;
+  transform: translateY(18px);
+  pointer-events: none;
+}
+
+.plate__caption-item.is-active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.plate__caption-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--bone);
+}
+
+.plate__caption-body {
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  color: var(--ash);
+  max-width: 34ch;
+}
+
+.plate__stage-hint {
+  font-size: var(--text-small);
+  color: var(--ash);
+  border-top: 1px solid var(--rule);
+  padding-top: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.plate__visual-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.plate__frame-wrap {
+  position: relative;
+  width: min(100%, 72svh);
+  aspect-ratio: 1 / 1;
+  background-color: var(--soot);
+  overflow: hidden;
+  border-radius: var(--radius-img);
+}
+
+.plate__frame-stack {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.plate__frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.plate__frame:first-child {
+  opacity: 1;
+}
+
+.plate__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.plate__progress {
+  width: min(100%, 72svh);
+  height: 2px;
+  background-color: var(--rule);
+  overflow: hidden;
+}
+
+.plate__progress-fill {
+  width: 100%;
+  height: 100%;
+  background-color: var(--ember);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+@media (max-width: 767px) {
+  .plate__stacked {
+    grid-template-columns: 1fr;
+  }
+
+  .plate__stage-inner {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    gap: 1rem;
+    padding-top: calc(var(--nav-height) + 0.5rem);
+    padding-bottom: 1.5rem;
+  }
+
+  /* On mobile (<768px): image fills top ~56-62svh, caption sits below (§5) */
+  .plate__visual-col {
+    order: 1;
+    width: 100%;
+    gap: 0.65rem;
+  }
+
+  .plate__frame-wrap {
+    width: 100%;
+    max-height: 58svh;
+    aspect-ratio: 1 / 1;
+  }
+
+  .plate__progress {
+    width: 100%;
+  }
+
+  .plate__copy-col {
+    order: 2;
+    min-height: auto;
+    gap: 0.75rem;
+  }
+
+  .plate__stage-top {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .plate__stage-top h2 {
+    display: none;
+  }
+
+  .plate__captions {
+    min-height: 6.5rem;
+  }
+
+  .plate__caption-heading {
+    font-size: 1.625rem;
+  }
+
+  .plate__caption-body {
+    font-size: 1rem;
+  }
+
+  .plate__stage-hint {
+    display: none;
+  }
+}

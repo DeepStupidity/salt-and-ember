@@ -1,0 +1,264 @@
+/* Section 7: Visit & Reservation Form (§3, §7, §8) */
+.visit {
+  padding-block: var(--section-pad);
+}
+
+.visit__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.visit__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+  align-items: start;
+}
+
+.visit__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.visit__facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 2rem;
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.visit__fact-label {
+  font-size: var(--text-label);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ash);
+  margin-bottom: 0.45rem;
+}
+
+.visit__fact-value {
+  color: var(--bone);
+  line-height: 1.55;
+}
+
+.visit__fact-value a {
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.visit__fact-value a:hover {
+  border-bottom-color: var(--glow);
+}
+
+.visit__group-note {
+  font-size: var(--text-small);
+  color: var(--ash);
+  margin-top: 0.35rem;
+}
+
+.visit__map-link {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-img);
+  text-decoration: none;
+}
+
+.visit__map-link img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform var(--dur-med) var(--ease-editorial);
+}
+
+.visit__map-link:hover img {
+  transform: scale(1.025);
+}
+
+.visit__map-label {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.9rem;
+  background-color: var(--char);
+  border: 1px solid var(--rule-strong);
+  font-size: var(--text-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bone);
+}
+
+.visit__map-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--ember);
+  flex-shrink: 0;
+}
+
+/* Reservation Form (§8) */
+.reserve-box {
+  background-color: var(--soot);
+  border: 1px solid var(--rule);
+  padding: clamp(1.75rem, 4vw, 3rem);
+  border-radius: var(--radius-img);
+}
+
+.reserve-box__title {
+  margin-bottom: 0.5rem;
+}
+
+.reserve-box__lead {
+  color: var(--ash);
+  font-size: var(--text-small);
+  margin-bottom: 2rem;
+}
+
+.reserve-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.field label {
+  font-size: var(--text-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ash);
+}
+
+.field__optional {
+  text-transform: none;
+  letter-spacing: 0.04em;
+  opacity: 0.78;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.7rem 0.875rem;
+  background-color: var(--char);
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  color: var(--bone);
+  font-size: 1rem;
+  transition: border-color var(--dur-fast) ease;
+}
+
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+  border-color: rgba(242, 235, 224, 0.42);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--glow);
+}
+
+.field input[aria-invalid='true'],
+.field select[aria-invalid='true'],
+.field textarea[aria-invalid='true'] {
+  border-color: var(--ember);
+}
+
+.field textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.field__hint {
+  font-size: 0.8125rem;
+  color: var(--ash);
+}
+
+.field__error {
+  font-size: 0.8125rem;
+  color: var(--glow);
+  min-height: 1.15em;
+}
+
+.field__error:empty {
+  display: none;
+}
+
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.5rem;
+}
+
+.form-note {
+  font-size: 0.8125rem;
+  color: var(--ash);
+}
+
+.form-status {
+  margin-top: 0.5rem;
+  padding: 1rem 1.15rem;
+  border-left: 2px solid var(--ember);
+  background-color: var(--char);
+  color: var(--bone);
+  font-size: var(--text-small);
+}
+
+.form-status:empty {
+  display: none;
+}
+
+.form-status--success {
+  border-left-color: var(--sage);
+}
+
+.form-status--error {
+  border-left-color: var(--ember);
+}
+
+@media (max-width: 960px) {
+  .visit__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .visit__facts,
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}

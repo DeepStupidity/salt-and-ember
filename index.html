@@ -5,7 +5,34 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#16120F" />
     <title>Salt &amp; Ember: Wood-fired kitchen in Old Town</title>
+    <meta
+      name="description"
+      content="Salt &amp; Ember is a 40-seat seasonal wood-fired kitchen at 14 Harbour Lane, Old Town. Cooked over fire. Finished with salt."
+    />
+    <link rel="canonical" href="https://saltandember.example/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Salt &amp; Ember: Wood-fired kitchen in Old Town" />
+    <meta
+      property="og:description"
+      content="Forty seats, one wood fire. Seasonal dinner at 14 Harbour Lane, Old Town."
+    />
+    <meta property="og:url" content="https://saltandember.example/" />
+    <meta property="og:image" content="https://saltandember.example/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Salt &amp; Ember: Wood-fired kitchen in Old Town" />
+    <meta
+      name="twitter:description"
+      content="Cooked over fire. Finished with salt. 14 Harbour Lane, Old Town."
+    />
+    <meta name="twitter:image" content="https://saltandember.example/og-image.jpg" />
+
+    <!-- Preload display font & LCP hero image (§2, §9) -->
     <link
       rel="preload"
       as="font"
@@ -13,16 +40,1058 @@
       href="/fonts/fraunces-latin-full-normal.woff2"
       crossorigin
     />
+    <link
+      rel="preload"
+      as="image"
+      type="image/avif"
+      media="(min-width: 768px)"
+      imagesrcset="/img/hero-fire-640.avif 640w, /img/hero-fire-1280.avif 1280w, /img/hero-fire-1920.avif 1920w"
+      imagesizes="100vw"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/avif"
+      media="(max-width: 767px)"
+      imagesrcset="/img/hero-fire-mobile-640.avif 640w, /img/hero-fire-mobile-1280.avif 1280w"
+      imagesizes="100vw"
+      fetchpriority="high"
+    />
+
     <link rel="stylesheet" href="/src/styles/tokens.css" />
     <link rel="stylesheet" href="/src/styles/base.css" />
+    <link rel="stylesheet" href="/src/styles/sections/nav.css" />
+    <link rel="stylesheet" href="/src/styles/sections/rail.css" />
+    <link rel="stylesheet" href="/src/styles/sections/hero.css" />
+    <link rel="stylesheet" href="/src/styles/sections/story.css" />
+    <link rel="stylesheet" href="/src/styles/sections/plate.css" />
+    <link rel="stylesheet" href="/src/styles/sections/menu.css" />
+    <link rel="stylesheet" href="/src/styles/sections/room.css" />
+    <link rel="stylesheet" href="/src/styles/sections/quote.css" />
+    <link rel="stylesheet" href="/src/styles/sections/visit.css" />
+    <link rel="stylesheet" href="/src/styles/sections/footer.css" />
+
+    <!-- Schema.org Restaurant JSON-LD (§9) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "name": "Salt & Ember",
+        "description": "Small seasonal kitchen cooking over a wood fire in Old Town. About 40 seats.",
+        "url": "https://saltandember.example/",
+        "image": "https://saltandember.example/og-image.jpg",
+        "telephone": "+00 123 456 789",
+        "email": "hello@saltandember.example",
+        "servesCuisine": ["Seasonal", "Wood-fired", "European"],
+        "priceRange": "€€€",
+        "acceptsReservations": "True",
+        "menu": "https://saltandember.example/#menu",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "14 Harbour Lane",
+          "addressLocality": "Old Town"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Wednesday", "Thursday", "Friday", "Saturday"],
+            "opens": "17:30",
+            "closes": "23:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Sunday"],
+            "opens": "12:00",
+            "closes": "16:00"
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
     <div class="grain-overlay" aria-hidden="true"></div>
-    <main id="main" class="container" style="padding-block: 6rem;">
-      <p class="eyebrow">00 / SETUP</p>
-      <h1>Salt &amp; <em>Ember</em></h1>
-      <p style="margin-top: 1.5rem; color: var(--ash);">Cooked over fire. Finished with salt.</p>
+
+    <!-- Mobile / Tablet 2px top progress bar (<1024px) -->
+    <div class="course-bar-mobile" aria-hidden="true">
+      <div class="course-bar-mobile__fill" data-rail-mobile-fill></div>
+    </div>
+
+    <!-- Section 0: Fixed Nav -->
+    <header class="site-header" data-site-header>
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-brand" href="#hero">Salt &amp; <em>Ember</em></a>
+        <div class="nav-links">
+          <a href="#menu">Menu</a>
+          <a href="#story">Story</a>
+          <a href="#visit">Visit</a>
+        </div>
+        <div class="nav-actions">
+          <a class="btn btn--primary nav-reserve" href="#reserve">Reserve</a>
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+            data-nav-open
+          >
+            <svg width="20" height="14" viewBox="0 0 20 14" fill="none" aria-hidden="true">
+              <line x1="0" y1="2" x2="20" y2="2" stroke="currentColor" stroke-width="1.5" />
+              <line x1="0" y1="7" x2="20" y2="7" stroke="currentColor" stroke-width="1.5" />
+              <line x1="0" y1="12" x2="20" y2="12" stroke="currentColor" stroke-width="1.5" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Mobile Full-Screen Navigation Drawer -->
+    <div
+      id="mobile-drawer"
+      class="mobile-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Site navigation"
+      aria-hidden="true"
+      data-mobile-drawer
+    >
+      <button
+        class="mobile-drawer__close"
+        type="button"
+        aria-label="Close menu"
+        data-nav-close
+      >
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <line x1="2" y1="2" x2="16" y2="16" stroke="currentColor" stroke-width="1.5" />
+          <line x1="16" y1="2" x2="2" y2="16" stroke="currentColor" stroke-width="1.5" />
+        </svg>
+      </button>
+      <ul class="mobile-drawer__list">
+        <li><a href="#story" data-drawer-link>Story</a></li>
+        <li><a href="#plate" data-drawer-link>The Plate</a></li>
+        <li><a href="#menu" data-drawer-link>Menu</a></li>
+        <li><a href="#room" data-drawer-link>The Room</a></li>
+        <li><a href="#visit" data-drawer-link>Visit</a></li>
+        <li><a href="#reserve" data-drawer-link>Reserve a table</a></li>
+      </ul>
+      <div class="mobile-drawer__meta">
+        <span>14 Harbour Lane, Old Town</span>
+        <span>Wed&ndash;Sat 17:30&ndash;23:00 &middot; Sun 12:00&ndash;16:00</span>
+      </div>
+    </div>
+
+    <!-- Desktop Course Rail (I..VII, §3) -->
+    <nav class="course-rail" aria-label="Course progress" data-course-rail>
+      <div class="course-rail__track">
+        <div class="course-rail__fill" data-rail-fill aria-hidden="true"></div>
+        <a class="course-rail__tick is-active" href="#hero" data-rail-target="hero">
+          <span class="course-rail__label">Hearth</span>
+          <span class="course-rail__roman">I</span>
+        </a>
+        <a class="course-rail__tick" href="#story" data-rail-target="story">
+          <span class="course-rail__label">Story</span>
+          <span class="course-rail__roman">II</span>
+        </a>
+        <a class="course-rail__tick" href="#plate" data-rail-target="plate">
+          <span class="course-rail__label">The Plate</span>
+          <span class="course-rail__roman">III</span>
+        </a>
+        <a class="course-rail__tick" href="#menu" data-rail-target="menu">
+          <span class="course-rail__label">Menu</span>
+          <span class="course-rail__roman">IV</span>
+        </a>
+        <a class="course-rail__tick" href="#room" data-rail-target="room">
+          <span class="course-rail__label">The Room</span>
+          <span class="course-rail__roman">V</span>
+        </a>
+        <a class="course-rail__tick" href="#quote" data-rail-target="quote">
+          <span class="course-rail__label">The Fire</span>
+          <span class="course-rail__roman">VI</span>
+        </a>
+        <a class="course-rail__tick" href="#visit" data-rail-target="visit">
+          <span class="course-rail__label">Visit</span>
+          <span class="course-rail__roman">VII</span>
+        </a>
+      </div>
+      <div class="course-rail__stage" data-rail-stage aria-live="off">Stage 1 / 8</div>
+    </nav>
+
+    <main id="main">
+      <!-- Section 1: Hero -->
+      <section id="hero" class="hero" data-rail-section="hero">
+        <div class="hero__media" aria-hidden="true">
+          <picture>
+            <source
+              media="(max-width: 767px)"
+              type="image/avif"
+              srcset="/img/hero-fire-mobile-640.avif 640w, /img/hero-fire-mobile-1280.avif 1280w"
+              sizes="100vw"
+            />
+            <source
+              media="(max-width: 767px)"
+              type="image/webp"
+              srcset="/img/hero-fire-mobile-640.webp 640w, /img/hero-fire-mobile-1280.webp 1280w"
+              sizes="100vw"
+            />
+            <source
+              type="image/avif"
+              srcset="/img/hero-fire-640.avif 640w, /img/hero-fire-1280.avif 1280w, /img/hero-fire-1920.avif 1920w"
+              sizes="100vw"
+            />
+            <source
+              type="image/webp"
+              srcset="/img/hero-fire-640.webp 640w, /img/hero-fire-1280.webp 1280w, /img/hero-fire-1920.webp 1920w"
+              sizes="100vw"
+            />
+            <img
+              class="hero__img"
+              data-hero-img
+              src="/img/hero-fire-1280.webp"
+              alt=""
+              width="1280"
+              height="720"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </picture>
+        </div>
+        <div class="hero__scrim" aria-hidden="true"></div>
+
+        <div class="container hero__inner">
+          <div class="hero__copy">
+            <p class="eyebrow">01 / OLD TOWN</p>
+            <h1 class="hero__title">Salt &amp; <em>Ember</em></h1>
+            <p class="hero__tagline">Cooked over fire. Finished with salt.</p>
+            <div class="hero__cta-row">
+              <a class="btn btn--primary" href="#reserve">Reserve a table</a>
+              <a class="btn btn--ghost" href="#menu">See the menu</a>
+            </div>
+          </div>
+
+          <div class="hero__bottom">
+            <p class="hero__hours">
+              14 Harbour Lane &middot; Wed&ndash;Sat 17:30&ndash;23:00 &middot; Sun 12:00&ndash;16:00
+            </p>
+            <a class="hero__scroll" href="#story">
+              <span class="hero__scroll-line" aria-hidden="true"></span>
+              <span>Scroll</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Intro / Story -->
+      <section id="story" class="story section-rule" data-rail-section="story">
+        <div class="container story__grid">
+          <div class="story__content">
+            <p class="eyebrow">02 / THE KITCHEN</p>
+            <h2 class="sr-only">Our Story</h2>
+            <p class="story__lead" data-reveal-lines>
+              <span class="story__line">We cook on one fire.</span>
+              <span class="story__line">Every dish passes through it: smoke, char, or just the heat from its edge.</span>
+              <span class="story__line">The menu changes when the market does.</span>
+              <span class="story__line"><em>Forty seats, one room, no rush.</em></span>
+            </p>
+            <dl class="story__details">
+              <div>
+                <dt class="story__stat-label">The Hearth</dt>
+                <dd class="story__stat-value">Seasoned oak &amp; ash</dd>
+              </div>
+              <div>
+                <dt class="story__stat-label">The Room</dt>
+                <dd class="story__stat-value">40 seats, dinner only</dd>
+              </div>
+            </dl>
+          </div>
+
+          <figure class="story__figure" data-reveal-media>
+            <picture>
+              <source
+                type="image/avif"
+                srcset="/img/story-hands-640.avif 640w, /img/story-hands-1280.avif 1280w"
+                sizes="(max-width: 900px) 100vw, 40vw"
+              />
+              <source
+                type="image/webp"
+                srcset="/img/story-hands-640.webp 640w, /img/story-hands-1280.webp 1280w"
+                sizes="(max-width: 900px) 100vw, 40vw"
+              />
+              <img
+                src="/img/story-hands-1280.webp"
+                alt="Chef's hands tearing open a crusty dark-baked sourdough loaf over a flour-dusted wooden counter"
+                width="1280"
+                height="1600"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <figcaption class="story__caption">
+              <span>Morning dough, hearth-baked at four</span>
+              <span>Old Town</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Section 3: The Plate (Hero Scrollytelling Feature, §5) -->
+      <section id="plate" class="plate section-rule" data-rail-section="plate" data-plate-section>
+        <!-- Static header visible in No-JS & Reduced-Motion stacked mode -->
+        <div class="container plate__header plate__header--static">
+          <div>
+            <p class="eyebrow">03 / THE PLATE</p>
+            <h2>Ember-roasted <em>hake</em></h2>
+          </div>
+          <p class="plate__intro">
+            One dish, built in eight steps from a warm black plate to the last pinch of sea salt.
+          </p>
+        </div>
+
+        <!-- Default Stacked Recipe Cards (No-JS & Reduced Motion fallback) -->
+        <div class="container plate__stacked">
+          <figure class="plate__card">
+            <div class="plate__card-media">
+              <picture>
+                <source type="image/avif" srcset="/img/plate-01-640.avif 640w, /img/plate-01-1280.avif 1280w" sizes="(max-width: 767px) 100vw, 45vw" />
+                <img src="/img/plate-01-640.webp" alt="Empty matte black ceramic plate centred on a dark charred-oak table with scattered salt flakes" width="1280" height="1280" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+            <figcaption class="plate__card-meta">
+              <span class="plate__card-step">Stage 1 / 8</span>
+              <h3 class="plate__card-title">The plate.</h3>
+              <p class="plate__card-desc">Everything starts empty.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="plate__card">
+            <div class="plate__card-media">
+              <picture>
+                <source type="image/avif" srcset="/img/plate-02-640.avif 640w, /img/plate-02-1280.avif 1280w" sizes="(max-width: 767px) 100vw, 45vw" />
+                <img src="/img/plate-02-640.webp" alt="A smooth swoosh of smoked-butter purée spooned across the black ceramic plate" width="1280" height="1280" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+            <figcaption class="plate__card-meta">
+              <span class="plate__card-step">Stage 2 / 8</span>
+              <h3 class="plate__card-title">The base.</h3>
+              <p class="plate__card-desc">Butter, smoked over oak for six hours.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="plate__card">
+            <div class="plate__card-media">
+              <picture>
+                <source type="image/avif" srcset="/img/plate-03-640.avif 640w, /img/plate-03-1280.avif 1280w" sizes="(max-width: 767px) 100vw, 45vw" />
+                <img src="/img/plate-03-640.webp" alt="Ember-charred leeks laid in a neat line across the smoked-butter purée" width="1280" height="1280" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+            <figcaption class="plate__card-meta">
+              <span class="plate__card-step">Stage 3 / 8</span>
+              <h3 class="plate__card-title">The fire.</h3>
+              <p class="plate__card-desc">Leeks buried in embers until soft.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="plate__card">
+            <div class="plate__card-media">
+              <picture>
+                <source type="image/avif" srcset="/img/plate-04-640.avif 640w, /img/plate-04-1280.avif 1280w" sizes="(max-width: 767px) 100vw, 45vw" />
+                <img src="/img/plate-04-640.webp" alt="Seared hake fillet with crisp golden skin added to the centre of the plate" width="1280" height="1280" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+            <figcaption class="plate__card-meta">
+              <span class="plate__card-step">Stage 4 / 8</span>
+              <h3 class="plate__card-title">The catch.</h3>
+              <p class="plate__card-desc">Today&rsquo;s fish, skin down, nothing else.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="plate__card">
+            <div class="plate__card-media">
+              <picture>
+                <source type="image/avif" srcset="/img/plate-05-640.avif 640w, /img/plate-05-1280.avif 1280w" sizes="(max-width: 767px) 100vw, 45vw" />
+                <img src="/img/plate-05-640.webp" alt="Pickled shallot rings and salted capers scattered around the seared hake" width="1280" height="1280" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+            <figcaption class="plate__card-meta">
+              <span class="plate__card-step">Stage 5 / 8</span>
+              <h3 class="plate__card-title">The edge.</h3>
+              <p class="plate__card-desc">Something sharp to cut the smoke.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="plate__card">
+            <div class="plate__card-media">
+              <picture>
+                <source type="image/avif" srcset="/img/plate-06-640.avif 640w, /img/plate-06-1280.avif 1280w" sizes="(max-width: 767px) 100vw, 45vw" />
+                <img src="/img/plate-06-640.webp" alt="Drops of green herb oil and fresh garden herb leaves added to the dish" width="1280" height="1280" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+            <figcaption class="plate__card-meta">
+              <span class="plate__card-step">Stage 6 / 8</span>
+              <h3 class="plate__card-title">The green.</h3>
+              <p class="plate__card-desc">Herbs from the garden out back.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="plate__card">
+            <div class="plate__card-media">
+              <picture>
+                <source type="image/avif" srcset="/img/plate-07-640.avif 640w, /img/plate-07-1280.avif 1280w" sizes="(max-width: 767px) 100vw, 45vw" />
+                <img src="/img/plate-07-640.webp" alt="Flaky sea salt falling from above onto the crisp hake skin" width="1280" height="1280" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+            <figcaption class="plate__card-meta">
+              <span class="plate__card-step">Stage 7 / 8</span>
+              <h3 class="plate__card-title">The salt.</h3>
+              <p class="plate__card-desc">The last thing. Always.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="plate__card">
+            <div class="plate__card-media">
+              <picture>
+                <source type="image/avif" srcset="/img/plate-08-640.avif 640w, /img/plate-08-1280.avif 1280w" sizes="(max-width: 767px) 100vw, 45vw" />
+                <img src="/img/plate-08-640.webp" alt="Finished plate of ember-roasted hake framed with a wine glass edge and folded linen napkin" width="1280" height="1280" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+            <figcaption class="plate__card-meta">
+              <span class="plate__card-step">Stage 8 / 8</span>
+              <h3 class="plate__card-title">Ember-roasted hake, 28.</h3>
+              <p class="plate__card-desc">Served Wednesday to Saturday.</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Pinned Interactive Stage (activated by JS when reduced-motion is off) -->
+        <div class="plate__pin-stage" data-plate-pin>
+          <div class="container plate__stage-inner">
+            <div class="plate__copy-col">
+              <div class="plate__stage-top">
+                <p class="eyebrow">03 / THE PLATE</p>
+                <p class="plate__counter" data-plate-counter aria-live="polite">Stage 1 / 8</p>
+                <h2>Ember-roasted <em>hake</em></h2>
+              </div>
+
+              <div class="plate__captions" data-plate-captions>
+                <div class="plate__caption-item is-active" data-plate-caption="0">
+                  <p class="plate__caption-heading">The plate.</p>
+                  <p class="plate__caption-body">Everything starts empty.</p>
+                </div>
+                <div class="plate__caption-item" data-plate-caption="1">
+                  <p class="plate__caption-heading">The base.</p>
+                  <p class="plate__caption-body">Butter, smoked over oak for six hours.</p>
+                </div>
+                <div class="plate__caption-item" data-plate-caption="2">
+                  <p class="plate__caption-heading">The fire.</p>
+                  <p class="plate__caption-body">Leeks buried in embers until soft.</p>
+                </div>
+                <div class="plate__caption-item" data-plate-caption="3">
+                  <p class="plate__caption-heading">The catch.</p>
+                  <p class="plate__caption-body">Today&rsquo;s fish, skin down, nothing else.</p>
+                </div>
+                <div class="plate__caption-item" data-plate-caption="4">
+                  <p class="plate__caption-heading">The edge.</p>
+                  <p class="plate__caption-body">Something sharp to cut the smoke.</p>
+                </div>
+                <div class="plate__caption-item" data-plate-caption="5">
+                  <p class="plate__caption-heading">The green.</p>
+                  <p class="plate__caption-body">Herbs from the garden out back.</p>
+                </div>
+                <div class="plate__caption-item" data-plate-caption="6">
+                  <p class="plate__caption-heading">The salt.</p>
+                  <p class="plate__caption-body">The last thing. Always.</p>
+                </div>
+                <div class="plate__caption-item" data-plate-caption="7">
+                  <p class="plate__caption-heading">Ember-roasted hake, 28.</p>
+                  <p class="plate__caption-body">Served Wednesday to Saturday.</p>
+                </div>
+              </div>
+
+              <div class="plate__stage-hint">
+                <span>Scroll to build the dish</span>
+                <a href="#reserve">Reserve for dinner</a>
+              </div>
+            </div>
+
+            <div class="plate__visual-col">
+              <div class="plate__frame-wrap">
+                <div class="plate__frame-stack" data-plate-stack>
+                  <div class="plate__frame" data-plate-frame="0">
+                    <picture>
+                      <source type="image/avif" srcset="/img/plate-01-640.avif 640w, /img/plate-01-1280.avif 1280w" sizes="(max-width: 767px) 100vw, 55vw" />
+                      <img src="/img/plate-01-1280.webp" alt="Empty matte black ceramic plate centred on a dark charred-oak table with scattered salt flakes" width="1280" height="1280" decoding="async" />
+                    </picture>
+                  </div>
+                  <div class="plate__frame" data-plate-frame="1" data-src-avif="/img/plate-02-1280.avif" data-src-webp="/img/plate-02-1280.webp">
+                    <img src="/img/plate-01-1280.webp" data-deferred-src="/img/plate-02-1280.webp" alt="A smooth swoosh of smoked-butter purée spooned across the black ceramic plate" width="1280" height="1280" decoding="async" />
+                  </div>
+                  <div class="plate__frame" data-plate-frame="2" data-src-avif="/img/plate-03-1280.avif" data-src-webp="/img/plate-03-1280.webp">
+                    <img src="/img/plate-01-1280.webp" data-deferred-src="/img/plate-03-1280.webp" alt="Ember-charred leeks laid in a neat line across the smoked-butter purée" width="1280" height="1280" decoding="async" />
+                  </div>
+                  <div class="plate__frame" data-plate-frame="3" data-src-avif="/img/plate-04-1280.avif" data-src-webp="/img/plate-04-1280.webp">
+                    <img src="/img/plate-01-1280.webp" data-deferred-src="/img/plate-04-1280.webp" alt="Seared hake fillet with crisp golden skin added to the centre of the plate" width="1280" height="1280" decoding="async" />
+                  </div>
+                  <div class="plate__frame" data-plate-frame="4" data-src-avif="/img/plate-05-1280.avif" data-src-webp="/img/plate-05-1280.webp">
+                    <img src="/img/plate-01-1280.webp" data-deferred-src="/img/plate-05-1280.webp" alt="Pickled shallot rings and salted capers scattered around the seared hake" width="1280" height="1280" decoding="async" />
+                  </div>
+                  <div class="plate__frame" data-plate-frame="5" data-src-avif="/img/plate-06-1280.avif" data-src-webp="/img/plate-06-1280.webp">
+                    <img src="/img/plate-01-1280.webp" data-deferred-src="/img/plate-06-1280.webp" alt="Drops of green herb oil and fresh garden herb leaves added to the dish" width="1280" height="1280" decoding="async" />
+                  </div>
+                  <div class="plate__frame" data-plate-frame="6" data-src-avif="/img/plate-07-1280.avif" data-src-webp="/img/plate-07-1280.webp">
+                    <img src="/img/plate-01-1280.webp" data-deferred-src="/img/plate-07-1280.webp" alt="Flaky sea salt falling from above onto the crisp hake skin" width="1280" height="1280" decoding="async" />
+                  </div>
+                  <div class="plate__frame" data-plate-frame="7" data-src-avif="/img/plate-08-1280.avif" data-src-webp="/img/plate-08-1280.webp">
+                    <img src="/img/plate-01-1280.webp" data-deferred-src="/img/plate-08-1280.webp" alt="Finished plate of ember-roasted hake framed with a wine glass edge and folded linen napkin" width="1280" height="1280" decoding="async" />
+                  </div>
+                </div>
+              </div>
+              <div class="plate__progress" aria-hidden="true">
+                <div class="plate__progress-fill" data-plate-progress></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Menu (Real HTML text, ARIA tabs on desktop, stacked on mobile) -->
+      <section id="menu" class="menu section-rule" data-rail-section="menu" data-menu-section>
+        <div class="container">
+          <div class="menu__header">
+            <div>
+              <p class="eyebrow">04 / THE MENU</p>
+              <h2>Tonight&rsquo;s <em>board</em></h2>
+            </div>
+            <p class="menu__sub">Prices in euros. Written each morning from the quay and the farm.</p>
+          </div>
+
+          <div class="menu__layout">
+            <div class="menu__main">
+              <div class="menu__tablist" role="tablist" aria-label="Menu courses" data-menu-tablist>
+                <button
+                  class="menu__tab"
+                  type="button"
+                  role="tab"
+                  id="tab-snacks"
+                  aria-selected="true"
+                  aria-controls="panel-snacks"
+                  tabindex="0"
+                  data-menu-tab="snacks"
+                >
+                  Snacks
+                </button>
+                <button
+                  class="menu__tab"
+                  type="button"
+                  role="tab"
+                  id="tab-fire"
+                  aria-selected="false"
+                  aria-controls="panel-fire"
+                  tabindex="-1"
+                  data-menu-tab="fire"
+                >
+                  From the Fire
+                </button>
+                <button
+                  class="menu__tab"
+                  type="button"
+                  role="tab"
+                  id="tab-sides"
+                  aria-selected="false"
+                  aria-controls="panel-sides"
+                  tabindex="-1"
+                  data-menu-tab="sides"
+                >
+                  Sides
+                </button>
+                <button
+                  class="menu__tab"
+                  type="button"
+                  role="tab"
+                  id="tab-sweet"
+                  aria-selected="false"
+                  aria-controls="panel-sweet"
+                  tabindex="-1"
+                  data-menu-tab="sweet"
+                >
+                  Sweet
+                </button>
+              </div>
+
+              <div class="menu__groups">
+                <div
+                  class="menu__panel"
+                  id="panel-snacks"
+                  role="tabpanel"
+                  aria-labelledby="tab-snacks"
+                  data-menu-panel="snacks"
+                >
+                  <h3 class="menu__group-heading">Snacks</h3>
+                  <ul class="menu__list">
+                    <li class="menu__item">
+                      <span class="menu__item-name">Fire flatbread, whipped cod roe</span>
+                      <span class="menu__item-price">&euro;9</span>
+                    </li>
+                    <li class="menu__item">
+                      <span class="menu__item-name">Smoked almonds, rosemary</span>
+                      <span class="menu__item-price">&euro;5</span>
+                    </li>
+                    <li class="menu__item">
+                      <span class="menu__item-name">Oysters, burnt-lemon mignonette</span>
+                      <span class="menu__item-price">&euro;4 each</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div
+                  class="menu__panel"
+                  id="panel-fire"
+                  role="tabpanel"
+                  aria-labelledby="tab-fire"
+                  data-menu-panel="fire"
+                >
+                  <h3 class="menu__group-heading">From the Fire</h3>
+                  <ul class="menu__list">
+                    <li class="menu__item">
+                      <span class="menu__item-name">Ember-roasted hake, smoked butter, leeks</span>
+                      <span class="menu__item-price">&euro;28</span>
+                    </li>
+                    <li class="menu__item">
+                      <span class="menu__item-name">Half chicken, garlic &amp; thyme</span>
+                      <span class="menu__item-price">&euro;26</span>
+                    </li>
+                    <li class="menu__item">
+                      <span class="menu__item-name">Dry-aged ribeye 400g, bone-marrow butter</span>
+                      <span class="menu__item-price">&euro;48</span>
+                    </li>
+                    <li class="menu__item">
+                      <span class="menu__item-name">
+                        Whole celeriac, hazelnut, brown butter
+                        <span class="menu__dietary" aria-label="Vegetarian">(v)</span>
+                      </span>
+                      <span class="menu__item-price">&euro;22</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div
+                  class="menu__panel"
+                  id="panel-sides"
+                  role="tabpanel"
+                  aria-labelledby="tab-sides"
+                  data-menu-panel="sides"
+                >
+                  <h3 class="menu__group-heading">Sides</h3>
+                  <ul class="menu__list">
+                    <li class="menu__item">
+                      <span class="menu__item-name">Charred cabbage</span>
+                      <span class="menu__item-price">&euro;8</span>
+                    </li>
+                    <li class="menu__item">
+                      <span class="menu__item-name">Potatoes in beef fat</span>
+                      <span class="menu__item-price">&euro;7</span>
+                    </li>
+                    <li class="menu__item">
+                      <span class="menu__item-name">Bitter leaves, aged vinegar</span>
+                      <span class="menu__item-price">&euro;7</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div
+                  class="menu__panel"
+                  id="panel-sweet"
+                  role="tabpanel"
+                  aria-labelledby="tab-sweet"
+                  data-menu-panel="sweet"
+                >
+                  <h3 class="menu__group-heading">Sweet</h3>
+                  <ul class="menu__list">
+                    <li class="menu__item">
+                      <span class="menu__item-name">Burnt honey tart</span>
+                      <span class="menu__item-price">&euro;10</span>
+                    </li>
+                    <li class="menu__item">
+                      <span class="menu__item-name">Ember-baked apple, cream</span>
+                      <span class="menu__item-price">&euro;9</span>
+                    </li>
+                    <li class="menu__item">
+                      <span class="menu__item-name">Cheese from the cart</span>
+                      <span class="menu__item-price">&euro;14</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <p class="menu__footnote">Tell us about allergies. We&rsquo;ll cook around them.</p>
+            </div>
+
+            <!-- Rotating dish image beside the list (desktop only, §3) -->
+            <aside class="menu__aside" aria-label="Dish photograph">
+              <div class="menu__photo-stack">
+                <div class="menu__photo is-active" data-menu-photo="snacks">
+                  <picture>
+                    <source type="image/avif" srcset="/img/menu-dish-1-640.avif 640w, /img/menu-dish-1-1280.avif 1280w" sizes="35vw" />
+                    <source type="image/webp" srcset="/img/menu-dish-1-640.webp 640w, /img/menu-dish-1-1280.webp 1280w" sizes="35vw" />
+                    <img src="/img/menu-dish-1-1280.webp" alt="Blistered fire-grilled flatbread on dark ceramic beside whipped cod roe with olive oil and flaky salt" width="1280" height="1600" loading="lazy" decoding="async" />
+                  </picture>
+                </div>
+                <div class="menu__photo" data-menu-photo="fire">
+                  <picture>
+                    <source type="image/avif" srcset="/img/menu-dish-3-640.avif 640w, /img/menu-dish-3-1280.avif 1280w" sizes="35vw" />
+                    <source type="image/webp" srcset="/img/menu-dish-3-640.webp 640w, /img/menu-dish-3-1280.webp 1280w" sizes="35vw" />
+                    <img src="/img/menu-dish-3-1280.webp" alt="Fire-roasted half chicken with burnished crisp skin, blistered garlic and thyme on a dark oak board" width="1280" height="1600" loading="lazy" decoding="async" />
+                  </picture>
+                </div>
+                <div class="menu__photo" data-menu-photo="sides">
+                  <picture>
+                    <source type="image/avif" srcset="/img/menu-dish-2-640.avif 640w, /img/menu-dish-2-1280.avif 1280w" sizes="35vw" />
+                    <source type="image/webp" srcset="/img/menu-dish-2-640.webp 640w, /img/menu-dish-2-1280.webp 1280w" sizes="35vw" />
+                    <img src="/img/menu-dish-2-1280.webp" alt="Deeply charred wedge of pointed cabbage glazed with brown butter and herbs on matte stoneware" width="1280" height="1600" loading="lazy" decoding="async" />
+                  </picture>
+                </div>
+                <div class="menu__photo" data-menu-photo="sweet">
+                  <picture>
+                    <source type="image/avif" srcset="/img/menu-dish-4-640.avif 640w, /img/menu-dish-4-1280.avif 1280w" sizes="35vw" />
+                    <source type="image/webp" srcset="/img/menu-dish-4-640.webp 640w, /img/menu-dish-4-1280.webp 1280w" sizes="35vw" />
+                    <img src="/img/menu-dish-4-1280.webp" alt="Slice of caramelized burnt honey tart with a quenelle of cool crème fraîche on a matte black plate" width="1280" height="1600" loading="lazy" decoding="async" />
+                  </picture>
+                </div>
+              </div>
+              <p class="menu__photo-caption">
+                <span data-menu-photo-label>Fire flatbread, whipped cod roe</span>
+                <span>From the hearth</span>
+              </p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: The Room (Asymmetric 5-item grid with clip-path reveals) -->
+      <section id="room" class="room section-rule" data-rail-section="room">
+        <div class="container">
+          <div class="room__header">
+            <div>
+              <p class="eyebrow">05 / THE ROOM</p>
+              <h2>Brick, oak, and <em>candlelight</em></h2>
+            </div>
+            <p class="room__sub">One low-lit room off Harbour Lane. Pull up a stool at the bar or stay the whole evening.</p>
+          </div>
+
+          <div class="room__grid">
+            <figure class="room__item room__item--1" data-reveal-clip>
+              <div class="room__media">
+                <picture>
+                  <source type="image/avif" srcset="/img/room-1-640.avif 640w, /img/room-1-1280.avif 1280w" sizes="(max-width: 767px) 100vw, 42vw" />
+                  <source type="image/webp" srcset="/img/room-1-640.webp 640w, /img/room-1-1280.webp 1280w" sizes="(max-width: 767px) 100vw, 42vw" />
+                  <img src="/img/room-1-1280.webp" alt="Intimate candlelit dining room at dusk with dark oak tables, linen napkins, exposed brick and glowing hearth" width="1280" height="1707" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+              <figcaption class="room__caption">01 / Dining room at dusk</figcaption>
+            </figure>
+
+            <figure class="room__item room__item--2" data-reveal-clip>
+              <div class="room__media">
+                <picture>
+                  <source type="image/avif" srcset="/img/room-2-640.avif 640w, /img/room-2-1280.avif 1280w" sizes="(max-width: 767px) 100vw, 56vw" />
+                  <source type="image/webp" srcset="/img/room-2-640.webp 640w, /img/room-2-1280.webp 1280w" sizes="(max-width: 767px) 100vw, 56vw" />
+                  <img src="/img/room-2-1280.webp" alt="Charred-wood bar counter trimmed in aged copper with wine glasses lit by beeswax candles" width="1280" height="960" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+              <figcaption class="room__caption">02 / The copper bar</figcaption>
+            </figure>
+
+            <figure class="room__item room__item--3" data-reveal-clip>
+              <div class="room__media">
+                <picture>
+                  <source type="image/avif" srcset="/img/room-3-640.avif 640w, /img/room-3-1280.avif 1280w" sizes="(max-width: 767px) 100vw, 42vw" />
+                  <source type="image/webp" srcset="/img/room-3-640.webp 640w, /img/room-3-1280.webp 1280w" sizes="(max-width: 767px) 100vw, 42vw" />
+                  <img src="/img/room-3-1280.webp" alt="Close-up of natural amber-red wine poured into a thin crystal glass over dark oak" width="1280" height="1280" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+              <figcaption class="room__caption">03 / Low-intervention cellar</figcaption>
+            </figure>
+
+            <!-- §10 fallback: solid --soot with subtle CSS gradient and shot label -->
+            <figure class="room__item room__item--4" data-reveal-clip>
+              <div class="room__media">
+                <div class="room__fallback" role="img" aria-label="Open kitchen pass study — ceramic plates warmed by the hearth">
+                  <span class="room__fallback-code">SHOT 04 / ROOM-4</span>
+                  <p class="room__fallback-title">The open pass, warm stoneware waiting on the hearth edge.</p>
+                  <span class="room__fallback-note">Eight seats facing the grill, walk-ins from 17:30.</span>
+                </div>
+              </div>
+              <figcaption class="room__caption">04 / The kitchen pass</figcaption>
+            </figure>
+
+            <figure class="room__item room__item--5" data-reveal-clip>
+              <div class="room__media">
+                <div class="room__fallback room__fallback--wide" role="img" aria-label="Full evening service study — forty seats across one candlelit room">
+                  <span class="room__fallback-code">SHOT 05 / ROOM-5</span>
+                  <p class="room__fallback-title">Forty seats, one sitting at your own pace, until the last coals settle.</p>
+                  <span class="room__fallback-note">14 Harbour Lane &middot; Old Town &middot; Dinner Wednesday to Saturday, Sunday lunch.</span>
+                </div>
+              </div>
+              <figcaption class="room__caption">05 / Evening service</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: Chef Quote -->
+      <section id="quote" class="quote-section section-rule" data-rail-section="quote" data-quote-section>
+        <div class="container quote__grid">
+          <figure class="quote__portrait" data-reveal-media>
+            <picture>
+              <source type="image/avif" srcset="/img/chef-640.avif 640w, /img/chef-1280.avif 1280w" sizes="(max-width: 900px) 80vw, 32vw" />
+              <source type="image/webp" srcset="/img/chef-640.webp 640w, /img/chef-1280.webp 1280w" sizes="(max-width: 900px) 80vw, 32vw" />
+              <img src="/img/chef-1280.webp" alt="Chef Mara Ellison in a dark linen apron standing calmly beside the wood-fire hearth" width="1280" height="1600" loading="lazy" decoding="async" />
+            </picture>
+          </figure>
+
+          <div class="quote__body">
+            <p class="eyebrow">06 / THE FIRE</p>
+            <h2 class="sr-only">From the Chef</h2>
+            <blockquote class="quote__text" data-quote-words>
+              &ldquo;Fire doesn&rsquo;t lie. You can&rsquo;t hide a bad ingredient from it.&rdquo;
+            </blockquote>
+            <cite class="quote__cite">Mara Ellison, Chef &amp; Owner</cite>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 7: Visit / Reserve -->
+      <section id="visit" class="visit section-rule" data-rail-section="visit">
+        <div class="container">
+          <div class="visit__header">
+            <div>
+              <p class="eyebrow">07 / VISIT &amp; RESERVE</p>
+              <h2>Pull up a <em>chair</em></h2>
+            </div>
+            <p class="room__sub">14 Harbour Lane, Old Town. A short walk from the fish quay.</p>
+          </div>
+
+          <div class="visit__grid">
+            <div class="visit__info">
+              <dl class="visit__facts">
+                <div>
+                  <dt class="visit__fact-label">Address</dt>
+                  <dd class="visit__fact-value">14 Harbour Lane<br />Old Town</dd>
+                </div>
+                <div>
+                  <dt class="visit__fact-label">Hours</dt>
+                  <dd class="visit__fact-value">
+                    Wed&ndash;Sat 17:30&ndash;23:00<br />
+                    Sun 12:00&ndash;16:00<br />
+                    Mon&ndash;Tue closed
+                  </dd>
+                </div>
+                <div>
+                  <dt class="visit__fact-label">Telephone</dt>
+                  <dd class="visit__fact-value">
+                    <a href="tel:+00123456789">+00 123 456 789</a>
+                    <p class="visit__group-note">Groups of 7+ please call.</p>
+                  </dd>
+                </div>
+                <div>
+                  <dt class="visit__fact-label">Email</dt>
+                  <dd class="visit__fact-value">
+                    <a href="mailto:hello@saltandember.example">hello@saltandember.example</a>
+                  </dd>
+                </div>
+              </dl>
+
+              <a
+                class="visit__map-link"
+                href="https://maps.google.com/?q=14+Harbour+Lane+Old+Town"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open 14 Harbour Lane, Old Town in Google Maps"
+              >
+                <picture>
+                  <source type="image/avif" srcset="/img/map-stylized-640.avif 640w, /img/map-stylized-1280.avif 1280w" sizes="(max-width: 960px) 100vw, 45vw" />
+                  <source type="image/webp" srcset="/img/map-stylized-640.webp 640w, /img/map-stylized-1280.webp 1280w" sizes="(max-width: 960px) 100vw, 45vw" />
+                  <img src="/img/map-stylized-1280.webp" alt="Minimal street map of Old Town harbour quarter marking 14 Harbour Lane" width="1280" height="960" loading="lazy" decoding="async" />
+                </picture>
+                <span class="visit__map-label">
+                  <span class="visit__map-dot" aria-hidden="true"></span>
+                  14 Harbour Lane, Old Town &rarr;
+                </span>
+              </a>
+            </div>
+
+            <div id="reserve" class="reserve-box">
+              <h3 class="reserve-box__title">Request a table</h3>
+              <p class="reserve-box__lead">
+                Dinner Wednesday to Saturday, lunch on Sunday. Requests are confirmed by email.
+              </p>
+
+              <form
+                class="reserve-form"
+                name="reservations"
+                method="POST"
+                data-netlify="true"
+                netlify-honeypot="bot-field"
+                novalidate
+                data-reserve-form
+              >
+                <input type="hidden" name="form-name" value="reservations" />
+                <p class="honeypot">
+                  <label>Don&rsquo;t fill this out: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+                </p>
+
+                <div class="form-row">
+                  <div class="field">
+                    <label for="res-name">Name</label>
+                    <input
+                      id="res-name"
+                      name="name"
+                      type="text"
+                      autocomplete="name"
+                      required
+                      aria-describedby="err-name"
+                      placeholder="Ana Lind"
+                    />
+                    <span class="field__error" id="err-name"></span>
+                  </div>
+
+                  <div class="field">
+                    <label for="res-email">Email</label>
+                    <input
+                      id="res-email"
+                      name="email"
+                      type="email"
+                      autocomplete="email"
+                      required
+                      aria-describedby="err-email"
+                      placeholder="ana@example.com"
+                    />
+                    <span class="field__error" id="err-email"></span>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="field">
+                    <label for="res-phone">
+                      Phone <span class="field__optional">(optional)</span>
+                    </label>
+                    <input
+                      id="res-phone"
+                      name="phone"
+                      type="tel"
+                      autocomplete="tel"
+                      aria-describedby="err-phone"
+                      placeholder="+00 123 456 789"
+                    />
+                    <span class="field__error" id="err-phone"></span>
+                  </div>
+
+                  <div class="field">
+                    <label for="res-guests">Guests</label>
+                    <select id="res-guests" name="guests" required aria-describedby="hint-guests err-guests">
+                      <option value="1">1 guest</option>
+                      <option value="2" selected>2 guests</option>
+                      <option value="3">3 guests</option>
+                      <option value="4">4 guests</option>
+                      <option value="5">5 guests</option>
+                      <option value="6">6 guests</option>
+                    </select>
+                    <span class="field__hint" id="hint-guests">Groups of 7+ please call +00 123 456 789.</span>
+                    <span class="field__error" id="err-guests"></span>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="field">
+                    <label for="res-date">Date</label>
+                    <input
+                      id="res-date"
+                      name="date"
+                      type="date"
+                      required
+                      aria-describedby="hint-date err-date"
+                    />
+                    <span class="field__hint" id="hint-date">Open Wed&ndash;Sat (dinner) &amp; Sun (lunch). Closed Mon&ndash;Tue.</span>
+                    <span class="field__error" id="err-date"></span>
+                  </div>
+
+                  <div class="field">
+                    <label for="res-time">Time</label>
+                    <select id="res-time" name="time" required aria-describedby="err-time">
+                      <option value="">Choose a time</option>
+                      <optgroup label="Dinner (Wed–Sat)">
+                        <option value="17:30">17:30</option>
+                        <option value="18:00">18:00</option>
+                        <option value="18:30">18:30</option>
+                        <option value="19:00">19:00</option>
+                        <option value="19:30">19:30</option>
+                        <option value="20:00">20:00</option>
+                        <option value="20:30">20:30</option>
+                        <option value="21:00">21:00</option>
+                        <option value="21:30">21:30</option>
+                      </optgroup>
+                      <optgroup label="Sunday Lunch (Sun)">
+                        <option value="12:00">12:00</option>
+                        <option value="12:30">12:30</option>
+                        <option value="13:00">13:00</option>
+                        <option value="13:30">13:30</option>
+                        <option value="14:00">14:00</option>
+                        <option value="14:30">14:30</option>
+                      </optgroup>
+                    </select>
+                    <span class="field__error" id="err-time"></span>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="res-notes">
+                    Allergies or notes <span class="field__optional">(optional)</span>
+                  </label>
+                  <textarea
+                    id="res-notes"
+                    name="notes"
+                    rows="3"
+                    placeholder="Shellfish allergy, celebrating a birthday, bar seating preference…"
+                  ></textarea>
+                </div>
+
+                <div class="form-actions">
+                  <button class="btn btn--primary" type="submit">Send request</button>
+                  <span class="form-note">Not an instant booking; we confirm by email.</span>
+                </div>
+
+                <div class="form-status" role="status" aria-live="polite" data-form-status></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
+
+    <!-- Section 8: Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer__top">
+          <a class="footer__wordmark" href="#hero">Salt &amp; <em>Ember</em></a>
+          <nav class="footer__nav" aria-label="Footer">
+            <a href="#story">Story</a>
+            <a href="#plate">The Plate</a>
+            <a href="#menu">Menu</a>
+            <a href="#room">The Room</a>
+            <a href="#visit">Visit</a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+          </nav>
+        </div>
+
+        <div class="footer__bottom">
+          <p>&copy; 2026 Salt &amp; Ember &middot; 14 Harbour Lane, Old Town</p>
+          <p class="footer__credit">
+            Photography generated with AI (Google Nano Banana). Salt &amp; Ember is a fictional restaurant.
+          </p>
+        </div>
+      </div>
+    </footer>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
