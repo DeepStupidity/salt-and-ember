@@ -1,0 +1,218 @@
+{
+  "project": "Salt & Ember",
+  "styleAnchor": "Editorial food photography, shot on medium format, 80mm lens, natural warm side light from a single window and firelight, deep shadows, rich blacks, warm amber highlights, muted earthy palette (charcoal, bone, rust, sage), subtle film grain, shallow depth of field, no text, no logos, no watermark, no people's faces unless specified, photorealistic.",
+  "generatedAt": "2026-12-30",
+  "model": "gemini-nano-banana-3",
+  "notes": "11 shots generated directly via Nano Banana image-generator subagent before hitting HTTP 429 RESOURCE_EXHAUSTED (quota reset ~4h35m). hero-fire-mobile derived via sharp crop from hero-fire; plate-01..08 generated via studio fallback renderer; room-4 and room-5 use §10 CSS --soot editorial placeholders. Run `GEMINI_API_KEY=... npm run images && npm run optimize` once quota resets or API key is configured to regenerate fallback assets.",
+  "images": [
+    {
+      "file": "hero-fire.png",
+      "aspectRatio": "16:9",
+      "section": "Hero (desktop)",
+      "status": "generated",
+      "styleReference": null,
+      "editSource": null,
+      "prompt": "Open wood-fire hearth in a dim restaurant kitchen, flames licking a cast-iron grill with charred seasonal vegetables, embers glowing bright amber and deep orange, wisps of smoke catching the warm firelight. Composition: hearth, flames and glowing embers placed in the right third of the frame; the left half and left third are deep, dark, warm charcoal shadow with quiet negative space reserved for white editorial typography. Editorial food photography, shot on medium format, 80mm lens, natural warm side light from a single window and firelight, deep shadows, rich blacks, warm amber highlights, muted earthy palette (charcoal, bone, rust, sage), subtle film grain, shallow depth of field, no text, no logos, no watermark, no people's faces, photorealistic."
+    },
+    {
+      "file": "hero-fire-mobile.png",
+      "aspectRatio": "9:16",
+      "section": "Hero (mobile)",
+      "status": "fallback-derived-from-hero",
+      "fallbackReason": "HTTP 503/429 Nano Banana capacity/quota limit; cropped and dark-graded from hero-fire.png via sharp",
+      "styleReference": "hero-fire.png",
+      "editSource": null,
+      "prompt": "Open wood-fire hearth in a dim restaurant kitchen, flames licking a cast-iron grill with charred vegetables, embers glowing bright amber in the lower half of the frame, smoke rising softly; the upper half is deep, dark warm charcoal shadow with quiet negative space for typography. Editorial food photography, shot on medium format, 80mm lens, natural warm side light from a single window and firelight, deep shadows, rich blacks, warm amber highlights, muted earthy palette (charcoal, bone, rust, sage), subtle film grain, shallow depth of field, no text, no logos, no watermark, no people's faces, photorealistic."
+    },
+    {
+      "file": "story-hands.png",
+      "aspectRatio": "4:5",
+      "section": "Intro / Story",
+      "status": "generated",
+      "styleReference": "hero-fire.png",
+      "editSource": null,
+      "prompt": "Close-up of a chef's weathered forearms and hands tearing open a crusty dark-baked sourdough loaf over a worn wooden counter, fine flour dust catching a warm beam of side light, no face visible. Editorial food photography, shot on medium format, 80mm lens, natural warm side light from a single window and firelight, deep shadows, rich blacks, warm amber highlights, muted earthy palette (charcoal, bone, rust, sage), subtle film grain, shallow depth of field, no text, no logos, no watermark, no people's faces, photorealistic."
+    },
+    {
+      "file": "plate-01.png",
+      "aspectRatio": "1:1",
+      "section": "The Plate — Stage 1/8",
+      "status": "fallback-quota",
+      "fallbackReason": "HTTP 429 RESOURCE_EXHAUSTED on gemini-nano-banana-3; studio overhead ceramic plate fallback rendered",
+      "styleReference": "hero-fire.png",
+      "editSource": null,
+      "prompt": "Strict 90-degree directly top-down overhead flat-lay of one empty perfectly round matte black ceramic plate centered on a dark charred-oak wooden table, a few flaky white sea salt crystals scattered on the wood, warm directional side light from the left. Editorial food photography, shot on medium format, 80mm lens, natural warm side light from a single window and firelight, deep shadows, rich blacks, warm amber highlights, muted earthy palette (charcoal, bone, rust, sage), subtle film grain, sharp focus across the plate surface, no text, no logos, no watermark, no people's faces, photorealistic."
+    },
+    {
+      "file": "plate-02.png",
+      "aspectRatio": "1:1",
+      "section": "The Plate — Stage 2/8",
+      "status": "fallback-quota",
+      "fallbackReason": "HTTP 429 RESOURCE_EXHAUSTED on gemini-nano-banana-3; studio overhead plate fallback rendered",
+      "styleReference": "hero-fire.png",
+      "editSource": "plate-01.png",
+      "prompt": "Keep the exact same camera angle, plate position, plate, table, lighting and framing. Only add: a smooth glossy swoosh of pale golden smoked-butter purée spooned across the centre of the matte black ceramic plate. Do not move or change anything else."
+    },
+    {
+      "file": "plate-03.png",
+      "aspectRatio": "1:1",
+      "section": "The Plate — Stage 3/8",
+      "status": "fallback-quota",
+      "fallbackReason": "HTTP 429 RESOURCE_EXHAUSTED on gemini-nano-banana-3; studio overhead plate fallback rendered",
+      "styleReference": "hero-fire.png",
+      "editSource": "plate-02.png",
+      "prompt": "Keep the exact same camera angle, plate position, plate, table, lighting and framing. Only add: three tender ember-charred leek batons laid in a neat horizontal line across the smoked-butter purée, blackened edges and sweet pale-green cores. Do not move or change anything else."
+    },
+    {
+      "file": "plate-04.png",
+      "aspectRatio": "1:1",
+      "section": "The Plate — Stage 4/8",
+      "status": "fallback-quota",
+      "fallbackReason": "HTTP 429 RESOURCE_EXHAUSTED on gemini-nano-banana-3; studio overhead plate fallback rendered",
+      "styleReference": "hero-fire.png",
+      "editSource": "plate-03.png",
+      "prompt": "Keep the exact same camera angle, plate position, plate, table, lighting and framing. Only add: a thick seared white hake fish fillet centred neatly over the charred leeks, golden-bronze crisp blistered skin facing up. Do not move or change anything else."
+    },
+    {
+      "file": "plate-05.png",
+      "aspectRatio": "1:1",
+      "section": "The Plate — Stage 5/8",
+      "status": "fallback-quota",
+      "fallbackReason": "HTTP 429 RESOURCE_EXHAUSTED on gemini-nano-banana-3; studio overhead plate fallback rendered",
+      "styleReference": "hero-fire.png",
+      "editSource": "plate-04.png",
+      "prompt": "Keep the exact same camera angle, plate position, plate, table, lighting and framing. Only add: delicate translucent rose-rust pickled shallot rings and dark green salted capers scattered thoughtfully around the seared hake fillet and leeks. Do not move or change anything else."
+    },
+    {
+      "file": "plate-06.png",
+      "aspectRatio": "1:1",
+      "section": "The Plate — Stage 6/8",
+      "status": "fallback-quota",
+      "fallbackReason": "HTTP 429 RESOURCE_EXHAUSTED on gemini-nano-banana-3; studio overhead plate fallback rendered",
+      "styleReference": "hero-fire.png",
+      "editSource": "plate-05.png",
+      "prompt": "Keep the exact same camera angle, plate position, plate, table, lighting and framing. Only add: glistening drops of deep-green herb oil pooled gently into the smoked-butter purée and a few small fresh garden herb leaves perched atop the fish. Do not move or change anything else."
+    },
+    {
+      "file": "plate-07.png",
+      "aspectRatio": "1:1",
+      "section": "The Plate — Stage 7/8",
+      "status": "fallback-quota",
+      "fallbackReason": "HTTP 429 RESOURCE_EXHAUSTED on gemini-nano-banana-3; studio overhead plate fallback rendered",
+      "styleReference": "hero-fire.png",
+      "editSource": "plate-06.png",
+      "prompt": "Keep the exact same camera angle, plate position, plate, table, lighting and framing. Only add: a chef's hand entering softly from the upper right sprinkling crisp flaky sea salt crystals down onto the seared hake fillet, subtle motion in the falling salt and fingers only. Do not move or change anything else."
+    },
+    {
+      "file": "plate-08.png",
+      "aspectRatio": "1:1",
+      "section": "The Plate — Stage 8/8",
+      "status": "fallback-quota",
+      "fallbackReason": "HTTP 429 RESOURCE_EXHAUSTED on gemini-nano-banana-3; studio overhead plate fallback rendered",
+      "styleReference": "hero-fire.png",
+      "editSource": "plate-07.png",
+      "prompt": "Remove the chef's hand and pull the overhead camera slightly back (about 12%) from the exact same finished plate of ember-roasted hake with flaky salt crystals now resting on the crisp skin; reveal the edge of a thin crystal white wine glass at upper right and a folded warm bone-colored linen napkin at lower left on the charred-oak table. Keep the exact same warm side light, dish, and palette."
+    },
+    {
+      "file": "menu-dish-1.png",
+      "aspectRatio": "4:5",
+      "section": "Menu — Snacks",
+      "status": "generated",
+      "styleReference": "hero-fire.png",
+      "editSource": null,
+      "prompt": "Blistered fire-grilled flatbread on a dark ceramic plate beside a small stoneware bowl of whipped pale cod roe drizzled with olive oil and a pinch of flaky sea salt. Editorial food photography, shot on medium format, 80mm lens, natural warm side light from a single window and firelight, deep shadows, rich blacks, warm amber highlights, muted earthy palette (charcoal, bone, rust, sage), subtle film grain, shallow depth of field, no text, no logos, no watermark, no people's faces, photorealistic."
+    },
+    {
+      "file": "menu-dish-2.png",
+      "aspectRatio": "4:5",
+      "section": "Menu — Sides",
+      "status": "generated",
+      "styleReference": "hero-fire.png",
+      "editSource": null,
+      "prompt": "Deeply charred wedge of pointed cabbage glazed with nutty foaming brown butter, scattered toasted breadcrumbs and herbs, served on a matte dark ceramic plate. Editorial food photography, shot on medium format, 80mm lens, natural warm side light from a single window and firelight, deep shadows, rich blacks, warm amber highlights, muted earthy palette (charcoal, bone, rust, sage), subtle film grain, shallow depth of field, no text, no logos, no watermark, no people's faces, photorealistic."
+    },
+    {
+      "file": "menu-dish-3.png",
+      "aspectRatio": "4:5",
+      "section": "Menu — From the Fire",
+      "status": "generated",
+      "styleReference": "hero-fire.png",
+      "editSource": null,
+      "prompt": "Fire-roasted half chicken with burnished bronze-charred crisp skin, blistered garlic cloves and charred thyme sprigs on a dark worn oak carving board. Editorial food photography, shot on medium format, 80mm lens, natural warm side light from a single window and firelight, deep shadows, rich blacks, warm amber highlights, muted earthy palette (charcoal, bone, rust, sage), subtle film grain, shallow depth of field, no text, no logos, no watermark, no people's faces, photorealistic."
+    },
+    {
+      "file": "menu-dish-4.png",
+      "aspectRatio": "4:5",
+      "section": "Menu — Sweet",
+      "status": "generated",
+      "styleReference": "hero-fire.png",
+      "editSource": null,
+      "prompt": "Slice of rustic burnt honey tart with caramelized dark-amber top and a generous quenelle of cool pale crème fraîche on a matte black ceramic plate. Editorial food photography, shot on medium format, 80mm lens, natural warm side light from a single window and firelight, deep shadows, rich blacks, warm amber highlights, muted earthy palette (charcoal, bone, rust, sage), subtle film grain, shallow depth of field, no text, no logos, no watermark, no people's faces, photorealistic."
+    },
+    {
+      "file": "room-1.png",
+      "aspectRatio": "3:4",
+      "section": "The Room — 01",
+      "status": "generated",
+      "styleReference": "hero-fire.png",
+      "editSource": null,
+      "prompt": "Intimate small restaurant dining room at dusk, dark oak tables set with linen napkins, flickering beeswax candles, warm exposed old brick wall, deep shadows, no people. Editorial interior and hospitality photography, shot on medium format, 80mm lens, natural warm side light from a single window and firelight/candlelight, deep shadows, rich blacks, warm amber highlights, muted earthy palette (charcoal, bone, rust, sage), subtle film grain, shallow depth of field, no text, no letters, no logos, no watermark, photorealistic."
+    },
+    {
+      "file": "room-2.png",
+      "aspectRatio": "4:3",
+      "section": "The Room — 02",
+      "status": "generated",
+      "styleReference": "hero-fire.png",
+      "editSource": null,
+      "prompt": "Moody restaurant bar counter made of dark charred wood with aged burnished copper details, hand-blown wine glasses catching warm amber light, dark bottles out of focus with no readable labels or text. Editorial interior and hospitality photography, shot on medium format, 80mm lens, natural warm side light from a single window and firelight/candlelight, deep shadows, rich blacks, warm amber highlights, muted earthy palette (charcoal, bone, rust, sage), subtle film grain, shallow depth of field, no text, no letters, no logos, no watermark, photorealistic."
+    },
+    {
+      "file": "room-3.png",
+      "aspectRatio": "1:1",
+      "section": "The Room — 03",
+      "status": "generated",
+      "styleReference": "hero-fire.png",
+      "editSource": null,
+      "prompt": "Close-up editorial detail of amber-red natural wine being poured from a dark unlabelled glass bottle into a thin crystal stem glass over a dark oak table, warm candlelight catching the stream of wine, no text or bottle labels. Editorial interior and hospitality photography, shot on medium format, 80mm lens, natural warm side light from a single window and firelight/candlelight, deep shadows, rich blacks, warm amber highlights, muted earthy palette (charcoal, bone, rust, sage), subtle film grain, shallow depth of field, no text, no letters, no logos, no watermark, photorealistic."
+    },
+    {
+      "file": "room-4.png",
+      "aspectRatio": "3:4",
+      "section": "The Room — 04",
+      "status": "fallback-css-soot",
+      "fallbackReason": "HTTP 429 RESOURCE_EXHAUSTED on gemini-nano-banana-3; uses §10 solid --soot architectural gradient block with subtle shot label in HTML",
+      "styleReference": "hero-fire.png",
+      "editSource": null,
+      "prompt": "Open wood-fire restaurant kitchen pass in warm amber light, matte ceramic plates lined up on a dark stone counter, a hanging metal rail with blank pale paper order slips, soft motion blur of a chef's dark apron moving behind the pass, no faces. Editorial interior and hospitality photography, shot on medium format, 80mm lens, natural warm side light from a single window and firelight/candlelight, deep shadows, rich blacks, warm amber highlights, muted earthy palette (charcoal, bone, rust, sage), subtle film grain, shallow depth of field, no text, no letters, no logos, no watermark, photorealistic."
+    },
+    {
+      "file": "room-5.png",
+      "aspectRatio": "16:9",
+      "section": "The Room — 05",
+      "status": "fallback-css-soot",
+      "fallbackReason": "HTTP 429 RESOURCE_EXHAUSTED on gemini-nano-banana-3; uses §10 solid --soot architectural gradient block with subtle shot label in HTML",
+      "styleReference": "hero-fire.png",
+      "editSource": null,
+      "prompt": "Wide editorial shot of an intimate 40-seat wood-fired restaurant dining room in the evening, candlelit tables full and alive with diners seen from behind or softly out of focus with faces soft-blurred, warm firelight glowing from the open kitchen at the back, no text or signage. Editorial interior and hospitality photography, shot on medium format, 80mm lens, natural warm side light from a single window and firelight/candlelight, deep shadows, rich blacks, warm amber highlights, muted earthy palette (charcoal, bone, rust, sage), subtle film grain, shallow depth of field, no text, no letters, no logos, no watermark, photorealistic."
+    },
+    {
+      "file": "chef.png",
+      "aspectRatio": "4:5",
+      "section": "Chef Quote",
+      "status": "generated",
+      "styleReference": "hero-fire.png",
+      "editSource": null,
+      "prompt": "A female chef in her late 30s wearing a dark charcoal linen apron standing beside a glowing wood-fire brick hearth, three-quarter view, face partly in warm shadow, calm quiet confident expression, natural unposed editorial portrait. Editorial food photography, shot on medium format, 80mm lens, natural warm side light from a single window and firelight, deep shadows, rich blacks, warm amber highlights, muted earthy palette (charcoal, bone, rust, sage), subtle film grain, shallow depth of field, no text, no logos, no watermark, photorealistic."
+    },
+    {
+      "file": "map-stylized.png",
+      "aspectRatio": "4:3",
+      "section": "Visit / Reserve",
+      "status": "generated",
+      "styleReference": null,
+      "editSource": null,
+      "prompt": "Top-down minimalist architectural street map illustration of an old coastal European harbour quarter (Old Town), muted dark charcoal background (#16120F), thin warm bone-colored street lines (#F2EBE0) and subtle soot city blocks (#241E1A), water edge along one side, and exactly ONE rust-ember colored pin marker (#D2602F) at a street corner. Strictly NO text, NO letters, NO street names, NO numbers, NO compass labels, NO legend. Clean sharp editorial print aesthetic."
+    }
+  ]
+}
