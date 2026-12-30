@@ -42,6 +42,10 @@
   text-decoration: none;
 }
 
+.footer__top-link {
+  color: var(--bone);
+}
+
 .footer__bottom {
   display: flex;
   flex-wrap: wrap;

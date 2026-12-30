@@ -69,10 +69,7 @@
 
 .course-rail__label {
   opacity: 0;
-  transform: translateX(6px);
-  transition:
-    opacity var(--dur-fast) ease,
-    transform var(--dur-fast) var(--ease-editorial);
+  transition: opacity var(--dur-fast) ease;
   white-space: nowrap;
   color: var(--bone);
 }
@@ -87,7 +84,6 @@
 .course-rail__tick:focus-visible .course-rail__label,
 .course-rail__tick.is-active .course-rail__label {
   opacity: 1;
-  transform: translateX(0);
 }
 
 .course-rail__tick.is-active {
@@ -106,14 +102,38 @@
   color: var(--glow);
   font-variant-numeric: tabular-nums;
   opacity: 0;
-  transform: translateY(4px);
-  transition: opacity var(--dur-fast) ease, transform var(--dur-fast) ease;
+  transition: opacity var(--dur-fast) ease;
   padding-right: 0.875rem;
 }
 
 .course-rail__stage.is-visible {
   opacity: 1;
-  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .course-rail__label {
+    transform: translateX(6px);
+    transition:
+      opacity var(--dur-fast) ease,
+      transform var(--dur-fast) var(--ease-editorial);
+  }
+
+  .course-rail__tick:hover .course-rail__label,
+  .course-rail__tick:focus-visible .course-rail__label,
+  .course-rail__tick.is-active .course-rail__label {
+    transform: translateX(0);
+  }
+
+  .course-rail__stage {
+    transform: translateY(4px);
+    transition:
+      opacity var(--dur-fast) ease,
+      transform var(--dur-fast) var(--ease-editorial);
+  }
+
+  .course-rail__stage.is-visible {
+    transform: translateY(0);
+  }
 }
 
 /* Mobile & Tablet (<1024px): 2px top progress bar (§9) */

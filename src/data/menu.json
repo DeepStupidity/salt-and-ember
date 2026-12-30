@@ -1,6 +1,12 @@
 {
   "currency": "€",
   "footnote": "Tell us about allergies. We'll cook around them.",
+  "cellar": [
+    { "name": "House vermouth, charred orange", "price": "11" },
+    { "name": "Jura Savagnin, glass", "price": "14" },
+    { "name": "Skin-contact Ribolla, glass", "price": "13" },
+    { "name": "Smoked quince shrub, 0%", "price": "8" }
+  ],
   "groups": [
     {
       "id": "snacks",
@@ -9,9 +15,21 @@
       "imageAlt": "Blistered fire-grilled flatbread on dark ceramic beside whipped cod roe with olive oil and flaky salt",
       "imageCaption": "Fire flatbread, whipped cod roe",
       "items": [
-        { "name": "Fire flatbread, whipped cod roe", "price": "9" },
-        { "name": "Smoked almonds, rosemary", "price": "5" },
-        { "name": "Oysters, burnt-lemon mignonette", "price": "4 each" }
+        {
+          "name": "Fire flatbread, whipped cod roe",
+          "note": "Blistered on the hearth stone, smoked roe, green olive oil, sea salt.",
+          "price": "9"
+        },
+        {
+          "name": "Smoked almonds, rosemary",
+          "note": "Warm from the embers, crushed garden rosemary, flaky salt.",
+          "price": "5"
+        },
+        {
+          "name": "Oysters, burnt-lemon mignonette",
+          "note": "Cold harbour oysters, charred lemon juice, shallots, cracked pepper.",
+          "price": "4 each"
+        }
       ]
     },
     {
@@ -21,10 +39,28 @@
       "imageAlt": "Fire-roasted half chicken with burnished crisp skin, blistered garlic and thyme on a dark oak board",
       "imageCaption": "Half chicken, garlic & thyme",
       "items": [
-        { "name": "Ember-roasted hake, smoked butter, leeks", "price": "28" },
-        { "name": "Half chicken, garlic & thyme", "price": "26" },
-        { "name": "Dry-aged ribeye 400g, bone-marrow butter", "price": "48" },
-        { "name": "Whole celeriac, hazelnut, brown butter", "dietary": "v", "price": "22" }
+        {
+          "name": "Ember-roasted hake, smoked butter, leeks",
+          "note": "Line-caught hake, six-hour oak-smoked butter, ember-softened leeks, pickled shallot.",
+          "photoKey": "hake",
+          "price": "28"
+        },
+        {
+          "name": "Half chicken, garlic & thyme",
+          "note": "Free-range bird roasted over oak coals, blistered whole garlic, hearth drippings.",
+          "price": "26"
+        },
+        {
+          "name": "Dry-aged ribeye 400g, bone-marrow butter",
+          "note": "45-day pasture beef cooked high over birch embers, whipped marrow butter.",
+          "price": "48"
+        },
+        {
+          "name": "Whole celeriac, hazelnut, brown butter",
+          "note": "Salt-baked in the ashes until tender, toasted cobnuts, browned whey butter.",
+          "dietary": "v",
+          "price": "22"
+        }
       ]
     },
     {
@@ -34,9 +70,21 @@
       "imageAlt": "Deeply charred wedge of pointed cabbage glazed with brown butter and herbs on matte stoneware",
       "imageCaption": "Charred cabbage, brown butter",
       "items": [
-        { "name": "Charred cabbage", "price": "8" },
-        { "name": "Potatoes in beef fat", "price": "7" },
-        { "name": "Bitter leaves, aged vinegar", "price": "7" }
+        {
+          "name": "Charred cabbage",
+          "note": "Pointed winter cabbage blistered over coals, brown butter, garden herbs.",
+          "price": "8"
+        },
+        {
+          "name": "Potatoes in beef fat",
+          "note": "Crushed waxy potatoes crisped in cast iron at the hearth edge.",
+          "price": "7"
+        },
+        {
+          "name": "Bitter leaves, aged vinegar",
+          "note": "Chicory and dandelion greens, ten-year apple cider vinegar, cold-pressed oil.",
+          "price": "7"
+        }
       ]
     },
     {
@@ -46,9 +94,21 @@
       "imageAlt": "Slice of caramelized burnt honey tart with a quenelle of cool crème fraîche on a matte black plate",
       "imageCaption": "Burnt honey tart, crème fraîche",
       "items": [
-        { "name": "Burnt honey tart", "price": "10" },
-        { "name": "Ember-baked apple, cream", "price": "9" },
-        { "name": "Cheese from the cart", "price": "14" }
+        {
+          "name": "Burnt honey tart",
+          "note": "Caramelized wildflower honey custard, buckwheat pastry, cold crème fraîche.",
+          "price": "10"
+        },
+        {
+          "name": "Ember-baked apple, cream",
+          "note": "Orchard apple roasted in foil on the coals, toasted oats, pouring cream.",
+          "price": "9"
+        },
+        {
+          "name": "Cheese from the cart",
+          "note": "Three raw-milk farm cheeses, quince paste, warm sourdough.",
+          "price": "14"
+        }
       ]
     }
   ]

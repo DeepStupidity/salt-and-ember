@@ -5,11 +5,21 @@
 
 .visit__header {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 1.5rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
   margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.visit__coords {
+  width: 100%;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ash);
 }
 
 .visit__grid {
@@ -22,7 +32,13 @@
 .visit__info {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1.75rem;
+}
+
+.visit__intro {
+  color: var(--ash);
+  font-size: var(--text-body);
+  max-width: 38ch;
 }
 
 .visit__facts {
@@ -75,11 +91,17 @@
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  transition: transform var(--dur-med) var(--ease-editorial);
+  border-radius: 0;
 }
 
-.visit__map-link:hover img {
-  transform: scale(1.025);
+@media (prefers-reduced-motion: no-preference) {
+  .visit__map-link img {
+    transition: transform var(--dur-med) var(--ease-editorial);
+  }
+
+  .visit__map-link:hover img {
+    transform: scale(1.025);
+  }
 }
 
 .visit__map-label {
@@ -110,8 +132,35 @@
 .reserve-box {
   background-color: var(--soot);
   border: 1px solid var(--rule);
+  border-top: 2px solid var(--ember);
   padding: clamp(1.75rem, 4vw, 3rem);
   border-radius: var(--radius-img);
+}
+
+.reserve-box__status {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-bottom: 1.15rem;
+  margin-bottom: 1.35rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bone);
+}
+
+.reserve-box__status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--ember);
+  flex-shrink: 0;
+}
+
+.reserve-box__status.is-closed .reserve-box__status-dot {
+  background-color: var(--ash);
 }
 
 .reserve-box__title {
@@ -147,6 +196,11 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ash);
+  transition: color var(--dur-fast) ease;
+}
+
+.field:focus-within label {
+  color: var(--glow);
 }
 
 .field__optional {
@@ -166,6 +220,91 @@
   color: var(--bone);
   font-size: 1rem;
   transition: border-color var(--dur-fast) ease;
+}
+
+.field select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23A79C8E' stroke-width='1.25' stroke-linecap='square'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  background-size: 12px 8px;
+}
+
+/* Interactive Quick-Pick Seating Chips (2-way synced with #res-time) */
+.time-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+html:not(.js) .time-chips {
+  display: none;
+}
+
+.time-chips__label {
+  font-size: var(--text-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ash);
+}
+
+.time-chips__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.time-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  min-width: 4.25rem;
+  padding: 0.4rem 0.75rem;
+  background-color: var(--char);
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  font-size: var(--text-small);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--bone);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    color var(--dur-fast) ease;
+}
+
+.time-chip:hover:not(:disabled) {
+  border-color: var(--glow);
+  color: var(--glow);
+}
+
+.time-chip[aria-pressed='true'] {
+  background-color: var(--ember);
+  border-color: var(--ember);
+  color: var(--char);
+}
+
+.time-chip:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .time-chip {
+    transition:
+      background-color var(--dur-fast) ease,
+      border-color var(--dur-fast) ease,
+      color var(--dur-fast) ease,
+      scale 140ms var(--ease-editorial);
+  }
+
+  .time-chip:active:not(:disabled) {
+    scale: 0.97;
+  }
 }
 
 .field input:hover,

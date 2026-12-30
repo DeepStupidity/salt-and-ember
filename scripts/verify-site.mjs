@@ -22,12 +22,12 @@ import { chromium, firefox, webkit } from 'playwright';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SHOT_DIR = path.join(ROOT, 'docs', 'screenshots');
-const PORT = 4180;
+const PORT = 4187;
 const BASE_URL = `http://127.0.0.1:${PORT}`;
 
 await fs.mkdir(SHOT_DIR, { recursive: true });
 
-const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--host', '127.0.0.1', '--strictPort'], {
+const server = spawn('node', [path.join(ROOT, 'node_modules', 'vite', 'bin', 'vite.js'), 'preview', '--port', String(PORT), '--host', '127.0.0.1', '--strictPort', '--bypass-lock'], {
   cwd: ROOT,
   stdio: 'ignore',
 });

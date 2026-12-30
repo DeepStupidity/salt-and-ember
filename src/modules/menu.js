@@ -2,7 +2,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import menuData from '../data/menu.json';
 
 /**
- * Section 4: Accessible ARIA tabs (desktop) + stacked groups (mobile) + rotating dish image (§3, §9)
+ * Section 4: Accessible ARIA tabs (desktop) + stacked groups (mobile)
+ * + dish-to-aside hover/focus photo & label sync (§3, §9).
  * Roving tabindex with ArrowLeft / ArrowRight / Home / End keyboard navigation.
  */
 export function initMenu() {
@@ -13,13 +14,31 @@ export function initMenu() {
   const panels = [...section.querySelectorAll('[data-menu-panel]')];
   const photos = [...section.querySelectorAll('[data-menu-photo]')];
   const photoLabel = section.querySelector('[data-menu-photo-label]');
+  const groupsWrap = section.querySelector('[data-menu-groups]');
+  const dishItems = [...section.querySelectorAll('[data-menu-dish]')];
+  const cellarDetails = section.querySelector('[data-menu-cellar]');
   if (!tabs.length || !panels.length) return null;
 
   const captionByGroup = new Map(menuData.groups.map((g) => [g.id, g.imageCaption]));
+  const photoKeys = new Set(photos.map((p) => p.dataset.menuPhoto));
   const desktopMq = window.matchMedia('(min-width: 768px)');
   let activeId = tabs[0].dataset.menuTab;
 
   section.classList.add('js-menu-tabs');
+
+  function setAsidePreview(photoKey, labelText) {
+    const resolvedKey = photoKeys.has(photoKey) ? photoKey : activeId;
+    photos.forEach((photo) => {
+      photo.classList.toggle('is-active', photo.dataset.menuPhoto === resolvedKey);
+    });
+    if (photoLabel && labelText) {
+      photoLabel.textContent = labelText;
+    }
+  }
+
+  function restoreDefaultAside() {
+    setAsidePreview(activeId, captionByGroup.get(activeId) || '');
+  }
 
   function syncLayout(focusTab = false) {
     const isDesktop = desktopMq.matches;
@@ -36,13 +55,7 @@ export function initMenu() {
       panel.hidden = isDesktop ? !match : false;
     });
 
-    photos.forEach((photo) => {
-      photo.classList.toggle('is-active', photo.dataset.menuPhoto === activeId);
-    });
-
-    if (photoLabel && captionByGroup.has(activeId)) {
-      photoLabel.textContent = captionByGroup.get(activeId);
-    }
+    restoreDefaultAside();
 
     // Recalculate ScrollTrigger offsets because tab panel heights vary slightly
     requestAnimationFrame(() => ScrollTrigger.refresh());
@@ -75,6 +88,29 @@ export function initMenu() {
         selectTab(tabs[nextIdx].dataset.menuTab, { focus: true });
       }
     });
+  });
+
+  // Dish-to-aside hover & focus sync
+  dishItems.forEach((item) => {
+    const activateDish = () => {
+      const dishName = item.dataset.menuDish;
+      const photoKey = item.dataset.menuPhotoKey || activeId;
+      setAsidePreview(photoKey, dishName);
+    };
+    item.addEventListener('mouseenter', activateDish);
+    item.addEventListener('focus', activateDish);
+  });
+
+  groupsWrap?.addEventListener('mouseleave', restoreDefaultAside);
+  groupsWrap?.addEventListener('focusout', (e) => {
+    if (!groupsWrap.contains(e.relatedTarget)) {
+      restoreDefaultAside();
+    }
+  });
+
+  // Refresh ScrollTrigger when native <details> Cellar & Bar toggles height
+  cellarDetails?.addEventListener('toggle', () => {
+    requestAnimationFrame(() => ScrollTrigger.refresh());
   });
 
   desktopMq.addEventListener('change', () => syncLayout(false));

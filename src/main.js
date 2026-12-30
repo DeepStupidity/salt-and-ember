@@ -7,6 +7,7 @@ import { initPlate } from './modules/plate.js';
 import { initReveals } from './modules/reveals.js';
 import { initRail } from './modules/rail.js';
 import { initMenu } from './modules/menu.js';
+import { initLightbox } from './modules/lightbox.js';
 import { initForm } from './modules/form.js';
 
 document.documentElement.classList.add('js');
@@ -83,6 +84,13 @@ initPlate({
 });
 
 initMenu();
+initLightbox({
+  onToggle: (open) => {
+    if (!lenis) return;
+    if (open) lenis.stop();
+    else lenis.start();
+  },
+});
 initForm();
 initReveals({ reducedMotion });
 railApi = initRail({ scrollToTarget });

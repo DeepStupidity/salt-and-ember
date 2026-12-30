@@ -1,20 +1,29 @@
-/* Section 5: The Room (asymmetric 5-image editorial grid, §3) */
+/* Section 5: The Room (asymmetric 5-image editorial grid + native <dialog> lightbox) */
 .room {
   padding-block: var(--section-pad);
 }
 
 .room__header {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 1.5rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
   margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  max-width: 44rem;
 }
 
 .room__sub {
   color: var(--ash);
-  max-width: 36ch;
+  max-width: 42ch;
+}
+
+.room__spec {
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--glow);
+  padding-top: 0.35rem;
 }
 
 .room__grid {
@@ -34,7 +43,27 @@
   position: relative;
   overflow: hidden;
   background-color: var(--soot);
+  border: 1px solid var(--rule);
   border-radius: var(--radius-img);
+}
+
+.room__trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  text-align: left;
+  overflow: hidden;
+}
+
+.room__trigger picture {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .room__media img {
@@ -42,14 +71,71 @@
   height: 100%;
   object-fit: cover;
   display: block;
+  border-radius: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .room__media img {
+    transition: transform 620ms var(--ease-editorial);
+  }
+
+  .room__trigger:hover img,
+  .room__trigger:focus-visible img {
+    transform: scale(1.035);
+  }
+}
+
+.room__inspect {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.35rem 0.65rem;
+  background-color: rgba(22, 18, 15, 0.86);
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bone);
+  opacity: 0;
+  transition: opacity var(--dur-fast) ease, border-color var(--dur-fast) ease;
+  pointer-events: none;
+}
+
+.room__trigger:hover .room__inspect,
+.room__trigger:focus-visible .room__inspect {
+  opacity: 1;
+  border-color: var(--glow);
+}
+
+html:not(.js) .room__inspect {
+  display: none;
+}
+
+@media (hover: none) {
+  .js .room__inspect {
+    opacity: 0.85;
+  }
 }
 
 .room__caption {
   margin-top: 0.65rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.35rem 1rem;
   font-size: var(--text-label);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ash);
+}
+
+.room__caption span:first-child {
+  color: var(--bone);
 }
 
 /* Asymmetric editorial grid proportions (§6 ratios: 3:4, 4:3, 1:1, 3:4, 16:9) */
@@ -92,47 +178,171 @@
   aspect-ratio: 16 / 9;
 }
 
-/* §10 Fallback architectural --soot gradient plate for quota-deferred shots */
-.room__fallback {
-  width: 100%;
-  height: 100%;
+/* Native <dialog closedby="any"> Full-Bleed Gallery Lightbox */
+dialog.room-lightbox {
+  width: min(94vw, 1180px);
+  max-width: none;
+  max-height: 92svh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-img);
+  background-color: var(--char);
+  color: var(--bone);
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    opacity 240ms var(--ease-editorial),
+    display 240ms allow-discrete,
+    overlay 240ms allow-discrete;
+}
+
+dialog.room-lightbox:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.room-lightbox[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  opacity: 1;
+}
+
+dialog.room-lightbox::backdrop {
+  background: rgba(22, 18, 15, 0.94);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  opacity: 0;
+  transition:
+    opacity 240ms var(--ease-editorial),
+    display 240ms allow-discrete,
+    overlay 240ms allow-discrete;
+}
+
+dialog.room-lightbox[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  dialog.room-lightbox[open] {
+    opacity: 0;
+  }
+
+  dialog.room-lightbox[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.room-lightbox {
+    transform: scale(0.975);
+    transition:
+      opacity 260ms var(--ease-editorial),
+      transform 260ms var(--ease-editorial),
+      display 260ms allow-discrete,
+      overlay 260ms allow-discrete;
+  }
+
+  dialog.room-lightbox[open] {
+    transform: scale(1);
+  }
+
+  @starting-style {
+    dialog.room-lightbox[open] {
+      opacity: 0;
+      transform: scale(0.975);
+    }
+  }
+}
+
+.room-lightbox__bar {
   display: flex;
-  flex-direction: column;
+  align-items: center;
   justify-content: space-between;
-  padding: clamp(1.25rem, 3vw, 2.25rem);
-  background:
-    radial-gradient(ellipse at 72% 38%, rgba(210, 96, 47, 0.14) 0%, rgba(36, 30, 26, 0) 62%),
-    linear-gradient(155deg, #2A231E 0%, var(--soot) 48%, #1A1512 100%);
-  border: 1px solid var(--rule);
+  gap: 1rem;
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid var(--rule);
+  background-color: var(--soot);
 }
 
-.room__fallback--wide {
-  background:
-    radial-gradient(ellipse at 65% 55%, rgba(240, 163, 94, 0.12) 0%, rgba(36, 30, 26, 0) 58%),
-    linear-gradient(125deg, #1E1915 0%, var(--soot) 52%, #181310 100%);
-}
-
-.room__fallback-code {
+.room-lightbox__index {
   font-size: var(--text-label);
+  font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
   color: var(--glow);
 }
 
-.room__fallback-title {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 300;
-  font-size: clamp(1.375rem, 2.6vw, 2.25rem);
-  line-height: 1.2;
-  color: var(--bone);
-  max-width: 24ch;
+.room-lightbox__controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-.room__fallback-note {
-  font-size: var(--text-small);
+.room-lightbox__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0.45rem 0.85rem;
+  background-color: var(--char);
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bone);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+}
+
+.room-lightbox__btn:hover {
+  border-color: var(--glow);
+  color: var(--glow);
+}
+
+.room-lightbox__stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  background-color: var(--char);
+}
+
+.room-lightbox__img {
+  max-width: 100%;
+  max-height: 70svh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border: 1px solid var(--rule);
+}
+
+.room-lightbox__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 0.9rem 1.25rem;
+  border-top: 1px solid var(--rule);
+  background-color: var(--soot);
+}
+
+.room-lightbox__caption {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  color: var(--bone);
+}
+
+.room-lightbox__detail {
+  font-size: var(--text-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   color: var(--ash);
-  max-width: 40ch;
 }
 
 @media (max-width: 767px) {
@@ -148,5 +358,13 @@
   .room__item--5 {
     grid-column: 1 / -1;
     margin-top: 0;
+  }
+
+  dialog.room-lightbox {
+    width: 96vw;
+  }
+
+  .room-lightbox__bar {
+    padding: 0.75rem 0.9rem;
   }
 }

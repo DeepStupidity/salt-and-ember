@@ -17,16 +17,51 @@
   position: relative;
 }
 
-.quote__portrait img {
+.quote__portrait-frame {
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-img);
+  background-color: var(--soot);
+}
+
+.quote__portrait-frame img {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
+  border-radius: 0;
+  will-change: transform;
+}
+
+.quote__portrait-caption {
+  margin-top: 0.875rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: var(--text-small);
+  color: var(--ash);
+}
+
+.quote__portrait-caption span:first-child {
+  color: var(--bone);
 }
 
 .quote__body {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1.75rem;
+}
+
+.quote__mark {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(4.5rem, 8vw, 7rem);
+  line-height: 0.62;
+  color: var(--ember);
+  opacity: 0.78;
+  user-select: none;
+  margin-bottom: -0.75rem;
 }
 
 .quote__text {
@@ -58,20 +93,29 @@
 
 .quote__cite {
   display: flex;
-  align-items: center;
-  gap: 1rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  max-width: 22rem;
   font-style: normal;
-  font-size: var(--text-small);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ash);
 }
 
-.quote__cite::before {
-  content: '';
-  width: 2.25rem;
-  height: 1px;
-  background-color: var(--ember);
+.quote__cite-name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--bone);
+}
+
+.quote__cite-role {
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ash);
 }
 
 @media (max-width: 900px) {

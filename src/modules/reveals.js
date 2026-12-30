@@ -65,8 +65,26 @@ export function initReveals({ reducedMotion = false } = {}) {
     });
   });
 
-  // 4. Chef Quote: words light up from --ash to --bone as you scroll (§3)
+  // 4. Chef Quote: portrait slow scale settle (1.07 -> 1.0) & scroll-linked word highlight (§3)
   const quoteSection = document.querySelector('[data-quote-section]');
+  const quotePortrait = document.querySelector('[data-quote-portrait]');
+  if (quoteSection && quotePortrait) {
+    gsap.fromTo(
+      quotePortrait,
+      { scale: 1.07 },
+      {
+        scale: 1.0,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: quoteSection,
+          start: 'top 90%',
+          end: 'bottom 25%',
+          scrub: true,
+        },
+      }
+    );
+  }
+
   const quoteEl = document.querySelector('[data-quote-words]');
   if (quoteSection && quoteEl) {
     const rawText = quoteEl.textContent?.trim() || '';

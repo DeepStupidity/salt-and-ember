@@ -86,14 +86,14 @@ h4 {
 
 h1 {
   font-size: var(--text-hero);
-  line-height: 0.94;
+  line-height: 1.08;
   letter-spacing: -0.025em;
   font-weight: 300;
 }
 
 h2 {
   font-size: var(--text-h2);
-  line-height: 1.04;
+  line-height: 1.08;
   letter-spacing: -0.02em;
 }
 
@@ -132,7 +132,10 @@ img {
   border-radius: var(--radius-img);
 }
 
-figure {
+figure,
+dl,
+dt,
+dd {
   margin: 0;
 }
 
@@ -180,7 +183,7 @@ textarea {
 
 @media (min-width: 1024px) and (max-width: 1620px) {
   .container {
-    padding-right: clamp(5.5rem, 7vw, 7rem);
+    padding-right: clamp(6.5rem, 8.5vw, 8.5rem);
   }
 }
 
@@ -208,8 +211,21 @@ textarea {
   transition:
     background-color var(--dur-fast) ease,
     color var(--dur-fast) ease,
-    border-color var(--dur-fast) ease,
-    transform var(--dur-fast) var(--ease-editorial);
+    border-color var(--dur-fast) ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn {
+    transition:
+      background-color var(--dur-fast) ease,
+      color var(--dur-fast) ease,
+      border-color var(--dur-fast) ease,
+      scale 140ms var(--ease-editorial);
+  }
+
+  .btn:active {
+    scale: 0.98;
+  }
 }
 
 .btn--primary {
@@ -225,7 +241,7 @@ textarea {
 }
 
 .btn--ghost {
-  background-color: transparent;
+  background-color: rgba(22, 18, 15, 0.56);
   color: var(--bone);
   border-color: var(--rule-strong);
 }
@@ -233,7 +249,7 @@ textarea {
 .btn--ghost:hover {
   border-color: var(--bone);
   color: var(--bone);
-  background-color: rgba(242, 235, 224, 0.06);
+  background-color: rgba(22, 18, 15, 0.78);
 }
 
 /* Screen-reader only */
@@ -252,13 +268,5 @@ textarea {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
   }
 }

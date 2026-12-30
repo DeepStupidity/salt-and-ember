@@ -261,7 +261,7 @@
 
         <div class="container hero__inner">
           <div class="hero__copy">
-            <p class="eyebrow">01 / OLD TOWN</p>
+            <p class="hero__ledger"><span class="hero__ledger-dot" aria-hidden="true"></span><span>Tonight&rsquo;s Hearth &middot; 17:30</span><span class="hero__ledger-sep" aria-hidden="true">/</span><span>Old Town</span></p>
             <h1 class="hero__title">Salt &amp; <em>Ember</em></h1>
             <p class="hero__tagline">Cooked over fire. Finished with salt.</p>
             <div class="hero__cta-row">
@@ -286,7 +286,6 @@
       <section id="story" class="story section-rule" data-rail-section="story">
         <div class="container story__grid">
           <div class="story__content">
-            <p class="eyebrow">02 / THE KITCHEN</p>
             <h2 class="sr-only">Our Story</h2>
             <p class="story__lead" data-reveal-lines>
               <span class="story__line">We cook on one fire.</span>
@@ -302,6 +301,10 @@
               <div>
                 <dt class="story__stat-label">The Room</dt>
                 <dd class="story__stat-value">40 seats, dinner only</dd>
+              </div>
+              <div>
+                <dt class="story__stat-label">The Quay</dt>
+                <dd class="story__stat-value">Day-boat fish, daily</dd>
               </div>
             </dl>
           </div>
@@ -340,7 +343,7 @@
         <!-- Static header visible in No-JS & Reduced-Motion stacked mode -->
         <div class="container plate__header plate__header--static">
           <div>
-            <p class="eyebrow">03 / THE PLATE</p>
+            <p class="eyebrow">THE PLATE</p>
             <h2>Ember-roasted <em>hake</em></h2>
           </div>
           <p class="plate__intro">
@@ -468,8 +471,10 @@
           <div class="container plate__stage-inner">
             <div class="plate__copy-col">
               <div class="plate__stage-top">
-                <p class="eyebrow">03 / THE PLATE</p>
-                <p class="plate__counter" data-plate-counter aria-live="polite">Stage 1 / 8</p>
+                <div class="plate__stage-meta">
+                  <p class="eyebrow">THE PLATE</p>
+                  <p class="plate__counter" data-plate-counter aria-live="polite">Stage 1 / 8</p>
+                </div>
                 <h2>Ember-roasted <em>hake</em></h2>
               </div>
 
@@ -508,9 +513,25 @@
                 </div>
               </div>
 
+              <div class="plate__meta-strip">
+                <span>Ember-roasted hake &middot; &euro;28</span>
+                <span>Oak-smoked &middot; Line-caught &middot; Maldon salt</span>
+              </div>
+
+              <div class="plate__steps" role="group" aria-label="Jump to plating stage" data-plate-steps>
+                <button type="button" class="plate__step-btn is-active" data-plate-jump="0" aria-current="step" aria-label="Stage 1: The plate">01</button>
+                <button type="button" class="plate__step-btn" data-plate-jump="1" aria-label="Stage 2: The base">02</button>
+                <button type="button" class="plate__step-btn" data-plate-jump="2" aria-label="Stage 3: The fire">03</button>
+                <button type="button" class="plate__step-btn" data-plate-jump="3" aria-label="Stage 4: The catch">04</button>
+                <button type="button" class="plate__step-btn" data-plate-jump="4" aria-label="Stage 5: The edge">05</button>
+                <button type="button" class="plate__step-btn" data-plate-jump="5" aria-label="Stage 6: The green">06</button>
+                <button type="button" class="plate__step-btn" data-plate-jump="6" aria-label="Stage 7: The salt">07</button>
+                <button type="button" class="plate__step-btn" data-plate-jump="7" aria-label="Stage 8: Ember-roasted hake">08</button>
+              </div>
+
               <div class="plate__stage-hint">
                 <span>Scroll to build the dish</span>
-                <a href="#reserve">Reserve for dinner</a>
+                <a href="#reserve">Reserve for dinner &rarr;</a>
               </div>
             </div>
 
@@ -557,12 +578,12 @@
       <!-- Section 4: Menu (Real HTML text, ARIA tabs on desktop, stacked on mobile) -->
       <section id="menu" class="menu section-rule" data-rail-section="menu" data-menu-section>
         <div class="container">
-          <div class="menu__header">
-            <div>
-              <p class="eyebrow">04 / THE MENU</p>
-              <h2>Tonight&rsquo;s <em>board</em></h2>
+          <div class="menu__masthead">
+            <div class="menu__masthead-meta">
+              <span>Written each morning &middot; Quay &amp; farm</span>
+              <span>Prices in euros</span>
             </div>
-            <p class="menu__sub">Prices in euros. Written each morning from the quay and the farm.</p>
+            <h2>Tonight&rsquo;s <em>board</em></h2>
           </div>
 
           <div class="menu__layout">
@@ -618,7 +639,7 @@
                 </button>
               </div>
 
-              <div class="menu__groups">
+              <div class="menu__groups" data-menu-groups>
                 <div
                   class="menu__panel"
                   id="panel-snacks"
@@ -628,17 +649,29 @@
                 >
                   <h3 class="menu__group-heading">Snacks</h3>
                   <ul class="menu__list">
-                    <li class="menu__item">
-                      <span class="menu__item-name">Fire flatbread, whipped cod roe</span>
-                      <span class="menu__item-price">&euro;9</span>
+                    <li class="menu__item" tabindex="0" data-menu-dish="Fire flatbread, whipped cod roe" data-menu-photo-key="snacks">
+                      <div class="menu__item-row">
+                        <span class="menu__item-name">Fire flatbread, whipped cod roe</span>
+                        <span class="menu__item-leader" aria-hidden="true"></span>
+                        <span class="menu__item-price">&euro;9</span>
+                      </div>
+                      <p class="menu__item-note">Blistered on the hearth stone, smoked roe, green olive oil, sea salt.</p>
                     </li>
-                    <li class="menu__item">
-                      <span class="menu__item-name">Smoked almonds, rosemary</span>
-                      <span class="menu__item-price">&euro;5</span>
+                    <li class="menu__item" tabindex="0" data-menu-dish="Smoked almonds, rosemary" data-menu-photo-key="snacks">
+                      <div class="menu__item-row">
+                        <span class="menu__item-name">Smoked almonds, rosemary</span>
+                        <span class="menu__item-leader" aria-hidden="true"></span>
+                        <span class="menu__item-price">&euro;5</span>
+                      </div>
+                      <p class="menu__item-note">Warm from the embers, crushed garden rosemary, flaky salt.</p>
                     </li>
-                    <li class="menu__item">
-                      <span class="menu__item-name">Oysters, burnt-lemon mignonette</span>
-                      <span class="menu__item-price">&euro;4 each</span>
+                    <li class="menu__item" tabindex="0" data-menu-dish="Oysters, burnt-lemon mignonette" data-menu-photo-key="snacks">
+                      <div class="menu__item-row">
+                        <span class="menu__item-name">Oysters, burnt-lemon mignonette</span>
+                        <span class="menu__item-leader" aria-hidden="true"></span>
+                        <span class="menu__item-price">&euro;4 each</span>
+                      </div>
+                      <p class="menu__item-note">Cold harbour oysters, charred lemon juice, shallots, cracked pepper.</p>
                     </li>
                   </ul>
                 </div>
@@ -652,24 +685,40 @@
                 >
                   <h3 class="menu__group-heading">From the Fire</h3>
                   <ul class="menu__list">
-                    <li class="menu__item">
-                      <span class="menu__item-name">Ember-roasted hake, smoked butter, leeks</span>
-                      <span class="menu__item-price">&euro;28</span>
+                    <li class="menu__item" tabindex="0" data-menu-dish="Ember-roasted hake, smoked butter, leeks" data-menu-photo-key="hake">
+                      <div class="menu__item-row">
+                        <span class="menu__item-name">Ember-roasted hake, smoked butter, leeks</span>
+                        <span class="menu__item-leader" aria-hidden="true"></span>
+                        <span class="menu__item-price">&euro;28</span>
+                      </div>
+                      <p class="menu__item-note">Line-caught hake, six-hour oak-smoked butter, ember-softened leeks, pickled shallot.</p>
                     </li>
-                    <li class="menu__item">
-                      <span class="menu__item-name">Half chicken, garlic &amp; thyme</span>
-                      <span class="menu__item-price">&euro;26</span>
+                    <li class="menu__item" tabindex="0" data-menu-dish="Half chicken, garlic &amp; thyme" data-menu-photo-key="fire">
+                      <div class="menu__item-row">
+                        <span class="menu__item-name">Half chicken, garlic &amp; thyme</span>
+                        <span class="menu__item-leader" aria-hidden="true"></span>
+                        <span class="menu__item-price">&euro;26</span>
+                      </div>
+                      <p class="menu__item-note">Free-range bird roasted over oak coals, blistered whole garlic, hearth drippings.</p>
                     </li>
-                    <li class="menu__item">
-                      <span class="menu__item-name">Dry-aged ribeye 400g, bone-marrow butter</span>
-                      <span class="menu__item-price">&euro;48</span>
+                    <li class="menu__item" tabindex="0" data-menu-dish="Dry-aged ribeye 400g, bone-marrow butter" data-menu-photo-key="fire">
+                      <div class="menu__item-row">
+                        <span class="menu__item-name">Dry-aged ribeye 400g, bone-marrow butter</span>
+                        <span class="menu__item-leader" aria-hidden="true"></span>
+                        <span class="menu__item-price">&euro;48</span>
+                      </div>
+                      <p class="menu__item-note">45-day pasture beef cooked high over birch embers, whipped marrow butter.</p>
                     </li>
-                    <li class="menu__item">
-                      <span class="menu__item-name">
-                        Whole celeriac, hazelnut, brown butter
-                        <span class="menu__dietary" aria-label="Vegetarian">(v)</span>
-                      </span>
-                      <span class="menu__item-price">&euro;22</span>
+                    <li class="menu__item" tabindex="0" data-menu-dish="Whole celeriac, hazelnut, brown butter" data-menu-photo-key="fire">
+                      <div class="menu__item-row">
+                        <span class="menu__item-name">
+                          Whole celeriac, hazelnut, brown butter
+                          <span class="menu__dietary" aria-label="Vegetarian">(v)</span>
+                        </span>
+                        <span class="menu__item-leader" aria-hidden="true"></span>
+                        <span class="menu__item-price">&euro;22</span>
+                      </div>
+                      <p class="menu__item-note">Salt-baked in the ashes until tender, toasted cobnuts, browned whey butter.</p>
                     </li>
                   </ul>
                 </div>
@@ -683,17 +732,29 @@
                 >
                   <h3 class="menu__group-heading">Sides</h3>
                   <ul class="menu__list">
-                    <li class="menu__item">
-                      <span class="menu__item-name">Charred cabbage</span>
-                      <span class="menu__item-price">&euro;8</span>
+                    <li class="menu__item" tabindex="0" data-menu-dish="Charred cabbage" data-menu-photo-key="sides">
+                      <div class="menu__item-row">
+                        <span class="menu__item-name">Charred cabbage</span>
+                        <span class="menu__item-leader" aria-hidden="true"></span>
+                        <span class="menu__item-price">&euro;8</span>
+                      </div>
+                      <p class="menu__item-note">Pointed winter cabbage blistered over coals, brown butter, garden herbs.</p>
                     </li>
-                    <li class="menu__item">
-                      <span class="menu__item-name">Potatoes in beef fat</span>
-                      <span class="menu__item-price">&euro;7</span>
+                    <li class="menu__item" tabindex="0" data-menu-dish="Potatoes in beef fat" data-menu-photo-key="sides">
+                      <div class="menu__item-row">
+                        <span class="menu__item-name">Potatoes in beef fat</span>
+                        <span class="menu__item-leader" aria-hidden="true"></span>
+                        <span class="menu__item-price">&euro;7</span>
+                      </div>
+                      <p class="menu__item-note">Crushed waxy potatoes crisped in cast iron at the hearth edge.</p>
                     </li>
-                    <li class="menu__item">
-                      <span class="menu__item-name">Bitter leaves, aged vinegar</span>
-                      <span class="menu__item-price">&euro;7</span>
+                    <li class="menu__item" tabindex="0" data-menu-dish="Bitter leaves, aged vinegar" data-menu-photo-key="sides">
+                      <div class="menu__item-row">
+                        <span class="menu__item-name">Bitter leaves, aged vinegar</span>
+                        <span class="menu__item-leader" aria-hidden="true"></span>
+                        <span class="menu__item-price">&euro;7</span>
+                      </div>
+                      <p class="menu__item-note">Chicory and dandelion greens, ten-year apple cider vinegar, cold-pressed oil.</p>
                     </li>
                   </ul>
                 </div>
@@ -707,21 +768,62 @@
                 >
                   <h3 class="menu__group-heading">Sweet</h3>
                   <ul class="menu__list">
-                    <li class="menu__item">
-                      <span class="menu__item-name">Burnt honey tart</span>
-                      <span class="menu__item-price">&euro;10</span>
+                    <li class="menu__item" tabindex="0" data-menu-dish="Burnt honey tart" data-menu-photo-key="sweet">
+                      <div class="menu__item-row">
+                        <span class="menu__item-name">Burnt honey tart</span>
+                        <span class="menu__item-leader" aria-hidden="true"></span>
+                        <span class="menu__item-price">&euro;10</span>
+                      </div>
+                      <p class="menu__item-note">Caramelized wildflower honey custard, buckwheat pastry, cold cr&egrave;me fra&icirc;che.</p>
                     </li>
-                    <li class="menu__item">
-                      <span class="menu__item-name">Ember-baked apple, cream</span>
-                      <span class="menu__item-price">&euro;9</span>
+                    <li class="menu__item" tabindex="0" data-menu-dish="Ember-baked apple, cream" data-menu-photo-key="sweet">
+                      <div class="menu__item-row">
+                        <span class="menu__item-name">Ember-baked apple, cream</span>
+                        <span class="menu__item-leader" aria-hidden="true"></span>
+                        <span class="menu__item-price">&euro;9</span>
+                      </div>
+                      <p class="menu__item-note">Orchard apple roasted in foil on the coals, toasted oats, pouring cream.</p>
                     </li>
-                    <li class="menu__item">
-                      <span class="menu__item-name">Cheese from the cart</span>
-                      <span class="menu__item-price">&euro;14</span>
+                    <li class="menu__item" tabindex="0" data-menu-dish="Cheese from the cart" data-menu-photo-key="sweet">
+                      <div class="menu__item-row">
+                        <span class="menu__item-name">Cheese from the cart</span>
+                        <span class="menu__item-leader" aria-hidden="true"></span>
+                        <span class="menu__item-price">&euro;14</span>
+                      </div>
+                      <p class="menu__item-note">Three raw-milk farm cheeses, quince paste, warm sourdough.</p>
                     </li>
                   </ul>
                 </div>
               </div>
+
+              <details class="menu__cellar" data-menu-cellar>
+                <summary class="menu__cellar-summary">
+                  <span class="menu__cellar-title">Cellar &amp; Bar <em>Four pours tonight</em></span>
+                  <span class="menu__cellar-icon" aria-hidden="true"></span>
+                </summary>
+                <ul class="menu__cellar-list">
+                  <li class="menu__cellar-item">
+                    <span class="menu__cellar-name">House vermouth, charred orange</span>
+                    <span class="menu__item-leader" aria-hidden="true"></span>
+                    <span class="menu__item-price">&euro;11</span>
+                  </li>
+                  <li class="menu__cellar-item">
+                    <span class="menu__cellar-name">Jura Savagnin, glass</span>
+                    <span class="menu__item-leader" aria-hidden="true"></span>
+                    <span class="menu__item-price">&euro;14</span>
+                  </li>
+                  <li class="menu__cellar-item">
+                    <span class="menu__cellar-name">Skin-contact Ribolla, glass</span>
+                    <span class="menu__item-leader" aria-hidden="true"></span>
+                    <span class="menu__item-price">&euro;13</span>
+                  </li>
+                  <li class="menu__cellar-item">
+                    <span class="menu__cellar-name">Smoked quince shrub, 0%</span>
+                    <span class="menu__item-leader" aria-hidden="true"></span>
+                    <span class="menu__item-price">&euro;8</span>
+                  </li>
+                </ul>
+              </details>
 
               <p class="menu__footnote">Tell us about allergies. We&rsquo;ll cook around them.</p>
             </div>
@@ -741,6 +843,13 @@
                     <source type="image/avif" srcset="/img/menu-dish-3-640.avif 640w, /img/menu-dish-3-1280.avif 1280w" sizes="35vw" />
                     <source type="image/webp" srcset="/img/menu-dish-3-640.webp 640w, /img/menu-dish-3-1280.webp 1280w" sizes="35vw" />
                     <img src="/img/menu-dish-3-1280.webp" alt="Fire-roasted half chicken with burnished crisp skin, blistered garlic and thyme on a dark oak board" width="1280" height="1600" loading="lazy" decoding="async" />
+                  </picture>
+                </div>
+                <div class="menu__photo" data-menu-photo="hake">
+                  <picture>
+                    <source type="image/avif" srcset="/img/plate-08-640.avif 640w, /img/plate-08-1280.avif 1280w" sizes="35vw" />
+                    <source type="image/webp" srcset="/img/plate-08-640.webp 640w, /img/plate-08-1280.webp 1280w" sizes="35vw" />
+                    <img src="/img/plate-08-1280.webp" alt="Finished plate of ember-roasted hake framed with a wine glass edge and folded linen napkin" width="1280" height="1280" loading="lazy" decoding="async" />
                   </picture>
                 </div>
                 <div class="menu__photo" data-menu-photo="sides">
@@ -767,95 +876,151 @@
         </div>
       </section>
 
-      <!-- Section 5: The Room (Asymmetric 5-item grid with clip-path reveals) -->
+      <!-- Section 5: The Room (Asymmetric 5-item grid with clip-path reveals + native dialog lightbox) -->
       <section id="room" class="room section-rule" data-rail-section="room">
         <div class="container">
           <div class="room__header">
-            <div>
-              <p class="eyebrow">05 / THE ROOM</p>
-              <h2>Brick, oak, and <em>candlelight</em></h2>
-            </div>
+            <p class="eyebrow">THE ROOM</p>
+            <h2>Brick, oak, and <em>candlelight</em></h2>
             <p class="room__sub">One low-lit room off Harbour Lane. Pull up a stool at the bar or stay the whole evening.</p>
+            <p class="room__spec">40 seats &middot; 8 bar stools &middot; 1 wood hearth</p>
           </div>
 
           <div class="room__grid">
             <figure class="room__item room__item--1" data-reveal-clip>
               <div class="room__media">
-                <picture>
-                  <source type="image/avif" srcset="/img/room-1-640.avif 640w, /img/room-1-1280.avif 1280w" sizes="(max-width: 767px) 100vw, 42vw" />
-                  <source type="image/webp" srcset="/img/room-1-640.webp 640w, /img/room-1-1280.webp 1280w" sizes="(max-width: 767px) 100vw, 42vw" />
-                  <img src="/img/room-1-1280.webp" alt="Intimate candlelit dining room at dusk with dark oak tables, linen napkins, exposed brick and glowing hearth" width="1280" height="1707" loading="lazy" decoding="async" />
-                </picture>
+                <button type="button" class="room__trigger" data-room-open="0" aria-label="Inspect photograph: Dining room at dusk">
+                  <picture>
+                    <source type="image/avif" srcset="/img/room-1-640.avif 640w, /img/room-1-1280.avif 1280w, /img/room-1-1920.avif 1920w" sizes="(max-width: 767px) 100vw, 42vw" />
+                    <source type="image/webp" srcset="/img/room-1-640.webp 640w, /img/room-1-1280.webp 1280w, /img/room-1-1920.webp 1920w" sizes="(max-width: 767px) 100vw, 42vw" />
+                    <img src="/img/room-1-1280.webp" alt="Intimate candlelit dining room at dusk with dark oak tables, linen napkins, exposed brick and glowing hearth" width="1280" height="1707" loading="lazy" decoding="async" />
+                  </picture>
+                  <span class="room__inspect" aria-hidden="true">Inspect</span>
+                </button>
               </div>
-              <figcaption class="room__caption">01 / Dining room at dusk</figcaption>
+              <figcaption class="room__caption">
+                <span>01 / Dining room at dusk</span>
+                <span>Oak tables &amp; linen</span>
+              </figcaption>
             </figure>
 
             <figure class="room__item room__item--2" data-reveal-clip>
               <div class="room__media">
-                <picture>
-                  <source type="image/avif" srcset="/img/room-2-640.avif 640w, /img/room-2-1280.avif 1280w" sizes="(max-width: 767px) 100vw, 56vw" />
-                  <source type="image/webp" srcset="/img/room-2-640.webp 640w, /img/room-2-1280.webp 1280w" sizes="(max-width: 767px) 100vw, 56vw" />
-                  <img src="/img/room-2-1280.webp" alt="Charred-wood bar counter trimmed in aged copper with wine glasses lit by beeswax candles" width="1280" height="960" loading="lazy" decoding="async" />
-                </picture>
+                <button type="button" class="room__trigger" data-room-open="1" aria-label="Inspect photograph: The copper bar">
+                  <picture>
+                    <source type="image/avif" srcset="/img/room-2-640.avif 640w, /img/room-2-1280.avif 1280w, /img/room-2-1920.avif 1920w" sizes="(max-width: 767px) 100vw, 56vw" />
+                    <source type="image/webp" srcset="/img/room-2-640.webp 640w, /img/room-2-1280.webp 1280w, /img/room-2-1920.webp 1920w" sizes="(max-width: 767px) 100vw, 56vw" />
+                    <img src="/img/room-2-1280.webp" alt="Charred-wood bar counter trimmed in aged copper with wine glasses lit by beeswax candles" width="1280" height="960" loading="lazy" decoding="async" />
+                  </picture>
+                  <span class="room__inspect" aria-hidden="true">Inspect</span>
+                </button>
               </div>
-              <figcaption class="room__caption">02 / The copper bar</figcaption>
+              <figcaption class="room__caption">
+                <span>02 / The copper bar</span>
+                <span>Eight walk-in stools</span>
+              </figcaption>
             </figure>
 
             <figure class="room__item room__item--3" data-reveal-clip>
               <div class="room__media">
-                <picture>
-                  <source type="image/avif" srcset="/img/room-3-640.avif 640w, /img/room-3-1280.avif 1280w" sizes="(max-width: 767px) 100vw, 42vw" />
-                  <source type="image/webp" srcset="/img/room-3-640.webp 640w, /img/room-3-1280.webp 1280w" sizes="(max-width: 767px) 100vw, 42vw" />
-                  <img src="/img/room-3-1280.webp" alt="Close-up of natural amber-red wine poured into a thin crystal glass over dark oak" width="1280" height="1280" loading="lazy" decoding="async" />
-                </picture>
+                <button type="button" class="room__trigger" data-room-open="2" aria-label="Inspect photograph: Low-intervention cellar">
+                  <picture>
+                    <source type="image/avif" srcset="/img/room-3-640.avif 640w, /img/room-3-1280.avif 1280w, /img/room-3-1920.avif 1920w" sizes="(max-width: 767px) 100vw, 42vw" />
+                    <source type="image/webp" srcset="/img/room-3-640.webp 640w, /img/room-3-1280.webp 1280w, /img/room-3-1920.webp 1920w" sizes="(max-width: 767px) 100vw, 42vw" />
+                    <img src="/img/room-3-1280.webp" alt="Close-up of natural amber-red wine poured into a thin crystal glass over dark oak" width="1280" height="1280" loading="lazy" decoding="async" />
+                  </picture>
+                  <span class="room__inspect" aria-hidden="true">Inspect</span>
+                </button>
               </div>
-              <figcaption class="room__caption">03 / Low-intervention cellar</figcaption>
+              <figcaption class="room__caption">
+                <span>03 / Low-intervention cellar</span>
+                <span>Small-grower bottles</span>
+              </figcaption>
             </figure>
 
-            <!-- §10 fallback: solid --soot with subtle CSS gradient and shot label -->
             <figure class="room__item room__item--4" data-reveal-clip>
               <div class="room__media">
-                <div class="room__fallback" role="img" aria-label="Open kitchen pass study — ceramic plates warmed by the hearth">
-                  <span class="room__fallback-code">SHOT 04 / ROOM-4</span>
-                  <p class="room__fallback-title">The open pass, warm stoneware waiting on the hearth edge.</p>
-                  <span class="room__fallback-note">Eight seats facing the grill, walk-ins from 17:30.</span>
-                </div>
+                <button type="button" class="room__trigger" data-room-open="3" aria-label="Inspect photograph: The kitchen pass">
+                  <picture>
+                    <source type="image/avif" srcset="/img/room-4-640.avif 640w, /img/room-4-1280.avif 1280w, /img/room-4-1920.avif 1920w" sizes="(max-width: 767px) 100vw, 42vw" />
+                    <source type="image/webp" srcset="/img/room-4-640.webp 640w, /img/room-4-1280.webp 1280w, /img/room-4-1920.webp 1920w" sizes="(max-width: 767px) 100vw, 42vw" />
+                    <img src="/img/room-4-1280.webp" alt="Open wood-fire kitchen pass with warm stoneware plates stacked beneath blank paper order slips as a chef plates by the hearth" width="1280" height="1707" loading="lazy" decoding="async" />
+                  </picture>
+                  <span class="room__inspect" aria-hidden="true">Inspect</span>
+                </button>
               </div>
-              <figcaption class="room__caption">04 / The kitchen pass</figcaption>
+              <figcaption class="room__caption">
+                <span>04 / The kitchen pass</span>
+                <span>Warm stoneware by the coals</span>
+              </figcaption>
             </figure>
 
             <figure class="room__item room__item--5" data-reveal-clip>
               <div class="room__media">
-                <div class="room__fallback room__fallback--wide" role="img" aria-label="Full evening service study — forty seats across one candlelit room">
-                  <span class="room__fallback-code">SHOT 05 / ROOM-5</span>
-                  <p class="room__fallback-title">Forty seats, one sitting at your own pace, until the last coals settle.</p>
-                  <span class="room__fallback-note">14 Harbour Lane &middot; Old Town &middot; Dinner Wednesday to Saturday, Sunday lunch.</span>
-                </div>
+                <button type="button" class="room__trigger" data-room-open="4" aria-label="Inspect photograph: Evening service">
+                  <picture>
+                    <source type="image/avif" srcset="/img/room-5-640.avif 640w, /img/room-5-1280.avif 1280w, /img/room-5-1920.avif 1920w" sizes="100vw" />
+                    <source type="image/webp" srcset="/img/room-5-640.webp 640w, /img/room-5-1280.webp 1280w, /img/room-5-1920.webp 1920w" sizes="100vw" />
+                    <img src="/img/room-5-1280.webp" alt="Wide evening view of the candlelit 40-seat dining room with dark oak tables, exposed brick walls, and glowing wood-fire hearth at the back" width="1280" height="720" loading="lazy" decoding="async" />
+                  </picture>
+                  <span class="room__inspect" aria-hidden="true">Inspect</span>
+                </button>
               </div>
-              <figcaption class="room__caption">05 / Evening service</figcaption>
+              <figcaption class="room__caption">
+                <span>05 / Evening service</span>
+                <span>Forty seats, one sitting</span>
+              </figcaption>
             </figure>
           </div>
         </div>
       </section>
 
+      <!-- Native <dialog closedby="any"> Full-Bleed Gallery Lightbox -->
+      <dialog class="room-lightbox" closedby="any" aria-labelledby="lightbox-caption" data-room-lightbox>
+        <div class="room-lightbox__bar">
+          <span class="room-lightbox__index" data-lightbox-index>01 / 05</span>
+          <div class="room-lightbox__controls">
+            <button type="button" class="room-lightbox__btn" data-lightbox-prev aria-label="Previous photograph">&larr; Prev</button>
+            <button type="button" class="room-lightbox__btn" data-lightbox-next aria-label="Next photograph">Next &rarr;</button>
+            <button type="button" class="room-lightbox__btn" data-lightbox-close aria-label="Close photograph">Close &times;</button>
+          </div>
+        </div>
+        <div class="room-lightbox__stage">
+          <img class="room-lightbox__img" src="/img/room-1-1280.webp" alt="" loading="lazy" decoding="async" data-lightbox-img />
+        </div>
+        <div class="room-lightbox__footer">
+          <p id="lightbox-caption" class="room-lightbox__caption" data-lightbox-caption>01 / Dining room at dusk</p>
+          <span class="room-lightbox__detail" data-lightbox-detail>Oak tables &amp; linen</span>
+        </div>
+      </dialog>
+
       <!-- Section 6: Chef Quote -->
       <section id="quote" class="quote-section section-rule" data-rail-section="quote" data-quote-section>
         <div class="container quote__grid">
           <figure class="quote__portrait" data-reveal-media>
-            <picture>
-              <source type="image/avif" srcset="/img/chef-640.avif 640w, /img/chef-1280.avif 1280w" sizes="(max-width: 900px) 80vw, 32vw" />
-              <source type="image/webp" srcset="/img/chef-640.webp 640w, /img/chef-1280.webp 1280w" sizes="(max-width: 900px) 80vw, 32vw" />
-              <img src="/img/chef-1280.webp" alt="Chef Mara Ellison in a dark linen apron standing calmly beside the wood-fire hearth" width="1280" height="1600" loading="lazy" decoding="async" />
-            </picture>
+            <div class="quote__portrait-frame">
+              <picture>
+                <source type="image/avif" srcset="/img/chef-640.avif 640w, /img/chef-1280.avif 1280w" sizes="(max-width: 900px) 80vw, 32vw" />
+                <source type="image/webp" srcset="/img/chef-640.webp 640w, /img/chef-1280.webp 1280w" sizes="(max-width: 900px) 80vw, 32vw" />
+                <img src="/img/chef-1280.webp" alt="Chef Mara Ellison in a dark linen apron standing calmly beside the wood-fire hearth" width="1280" height="1600" loading="lazy" decoding="async" data-quote-portrait />
+              </picture>
+            </div>
+            <figcaption class="quote__portrait-caption">
+              <span>Mara Ellison</span>
+              <span>At the hearth, Old Town</span>
+            </figcaption>
           </figure>
 
           <div class="quote__body">
-            <p class="eyebrow">06 / THE FIRE</p>
             <h2 class="sr-only">From the Chef</h2>
+            <span class="quote__mark" aria-hidden="true">&ldquo;</span>
             <blockquote class="quote__text" data-quote-words>
-              &ldquo;Fire doesn&rsquo;t lie. You can&rsquo;t hide a bad ingredient from it.&rdquo;
+              Fire doesn&rsquo;t lie. You can&rsquo;t hide a bad ingredient from it.
             </blockquote>
-            <cite class="quote__cite">Mara Ellison, Chef &amp; Owner</cite>
+            <cite class="quote__cite">
+              <span class="quote__cite-name">Mara Ellison</span>
+              <span class="quote__cite-role">Chef &amp; Owner &middot; Old Town</span>
+            </cite>
           </div>
         </div>
       </section>
@@ -864,15 +1029,13 @@
       <section id="visit" class="visit section-rule" data-rail-section="visit">
         <div class="container">
           <div class="visit__header">
-            <div>
-              <p class="eyebrow">07 / VISIT &amp; RESERVE</p>
-              <h2>Pull up a <em>chair</em></h2>
-            </div>
-            <p class="room__sub">14 Harbour Lane, Old Town. A short walk from the fish quay.</p>
+            <p class="visit__coords">14 Harbour Lane &middot; Old Town</p>
+            <h2>Pull up a <em>chair</em></h2>
           </div>
 
           <div class="visit__grid">
             <div class="visit__info">
+              <p class="visit__intro">A short walk from the fish quay. Forty seats around one wood fire, dinner Wednesday to Saturday and lunch on Sunday.</p>
               <dl class="visit__facts">
                 <div>
                   <dt class="visit__fact-label">Address</dt>
@@ -921,6 +1084,10 @@
             </div>
 
             <div id="reserve" class="reserve-box">
+              <div class="reserve-box__status" data-service-status>
+                <span class="reserve-box__status-dot" aria-hidden="true"></span>
+                <span data-service-status-text>Dinner Wed&ndash;Sat 17:30&ndash;23:00 &middot; Sun Lunch 12:00&ndash;16:00</span>
+              </div>
               <h3 class="reserve-box__title">Request a table</h3>
               <p class="reserve-box__lead">
                 Dinner Wednesday to Saturday, lunch on Sunday. Requests are confirmed by email.
@@ -1043,6 +1210,17 @@
                   </div>
                 </div>
 
+                <div class="time-chips" data-time-chips-wrap>
+                  <span class="time-chips__label" id="time-chips-label" data-time-chips-label>Quick-pick seating</span>
+                  <div class="time-chips__list" role="group" aria-labelledby="time-chips-label" data-time-chips>
+                    <button type="button" class="time-chip" data-time-value="18:00" aria-pressed="false">18:00</button>
+                    <button type="button" class="time-chip" data-time-value="18:30" aria-pressed="false">18:30</button>
+                    <button type="button" class="time-chip" data-time-value="19:30" aria-pressed="false">19:30</button>
+                    <button type="button" class="time-chip" data-time-value="20:00" aria-pressed="false">20:00</button>
+                    <button type="button" class="time-chip" data-time-value="20:30" aria-pressed="false">20:30</button>
+                  </div>
+                </div>
+
                 <div class="field">
                   <label for="res-notes">
                     Allergies or notes <span class="field__optional">(optional)</span>
@@ -1080,6 +1258,7 @@
             <a href="#room">The Room</a>
             <a href="#visit">Visit</a>
             <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a class="footer__top-link" href="#hero">Back to top <span aria-hidden="true">&uarr;</span></a>
           </nav>
         </div>
 

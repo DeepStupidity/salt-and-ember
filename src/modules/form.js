@@ -14,6 +14,30 @@ export function initForm() {
   const timeInput = form.querySelector('#res-time');
   const notesInput = form.querySelector('#res-notes');
   const statusEl = form.querySelector('[data-form-status]');
+  const serviceStatusWrap = document.querySelector('[data-service-status]');
+  const serviceStatusText = document.querySelector('[data-service-status-text]');
+  const timeChipsWrap = form.querySelector('[data-time-chips]');
+  const timeChipsLabel = form.querySelector('[data-time-chips-label]');
+
+  const DINNER_CHIPS = ['18:00', '18:30', '19:30', '20:00', '20:30'];
+  const SUNDAY_CHIPS = ['12:00', '12:30', '13:00', '13:30', '14:00'];
+
+  // Live service status ledger based on client day-of-week
+  function syncServiceStatus() {
+    if (!serviceStatusWrap || !serviceStatusText) return;
+    const dow = new Date().getDay(); // 0=Sun, 1=Mon, 2=Tue, 3..6=Wed..Sat
+    if (dow === 0) {
+      serviceStatusWrap.classList.remove('is-closed');
+      serviceStatusText.textContent = 'Open today · Sunday Lunch 12:00–16:00';
+    } else if (dow === 1 || dow === 2) {
+      serviceStatusWrap.classList.add('is-closed');
+      serviceStatusText.textContent = 'Resting the hearth Mon–Tue · Reopening Wed 17:30';
+    } else {
+      serviceStatusWrap.classList.remove('is-closed');
+      serviceStatusText.textContent = 'Hearth lit tonight · Dinner 17:30–23:00';
+    }
+  }
+  syncServiceStatus();
 
   // Set min date = today in local timezone (YYYY-MM-DD)
   function getTodayIso() {
@@ -47,6 +71,28 @@ export function initForm() {
     }
   }
 
+  function syncChipPressedState() {
+    if (!timeChipsWrap || !timeInput) return;
+    const current = timeInput.value;
+    timeChipsWrap.querySelectorAll('.time-chip').forEach((chip) => {
+      const pressed = !chip.disabled && chip.dataset.timeValue === current;
+      chip.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+    });
+  }
+
+  function renderTimeChips(slots, { disabled = false, label = 'Quick-pick seating' } = {}) {
+    if (!timeChipsWrap) return;
+    if (timeChipsLabel) timeChipsLabel.textContent = label;
+    const chips = [...timeChipsWrap.querySelectorAll('.time-chip')];
+    chips.forEach((chip, idx) => {
+      const slot = slots[idx] || '';
+      chip.dataset.timeValue = slot;
+      chip.textContent = slot;
+      chip.disabled = disabled || !slot;
+    });
+    syncChipPressedState();
+  }
+
   function syncTimeSlotsForDate() {
     if (!dateInput || !timeInput) return;
     const d = parseLocalDate(dateInput.value);
@@ -58,6 +104,7 @@ export function initForm() {
     if (!d) {
       dinnerGroup.disabled = false;
       sundayGroup.disabled = false;
+      renderTimeChips(DINNER_CHIPS, { disabled: false, label: 'Quick-pick seating' });
       return;
     }
 
@@ -68,18 +115,34 @@ export function initForm() {
       if (timeInput.value && dinnerGroup.contains(timeInput.selectedOptions[0])) {
         timeInput.value = '';
       }
+      renderTimeChips(SUNDAY_CHIPS, { disabled: false, label: 'Sunday lunch seatings' });
     } else if (dow === 1 || dow === 2) {
       dinnerGroup.disabled = true;
       sundayGroup.disabled = true;
       timeInput.value = '';
+      renderTimeChips(DINNER_CHIPS, { disabled: true, label: 'Closed Mondays & Tuesdays' });
     } else {
       dinnerGroup.disabled = false;
       sundayGroup.disabled = true;
       if (timeInput.value && sundayGroup.contains(timeInput.selectedOptions[0])) {
         timeInput.value = '';
       }
+      renderTimeChips(DINNER_CHIPS, { disabled: false, label: 'Dinner seatings (Wed–Sat)' });
     }
   }
+
+  // Bind quick-pick chip clicks -> native #res-time select
+  timeChipsWrap?.addEventListener('click', (e) => {
+    const chip = e.target.closest('.time-chip');
+    if (!chip || chip.disabled || !timeInput) return;
+    const val = chip.dataset.timeValue;
+    if (!val) return;
+    timeInput.value = val;
+    timeInput.dispatchEvent(new Event('change', { bubbles: true }));
+    syncChipPressedState();
+  });
+
+  syncTimeSlotsForDate();
 
   function validateName() {
     const val = nameInput.value.trim();
@@ -176,6 +239,7 @@ export function initForm() {
     validateDate();
   });
   timeInput?.addEventListener('change', () => {
+    syncChipPressedState();
     if (timeInput.getAttribute('aria-invalid') === 'true') validateTime();
   });
   guestsInput?.addEventListener('change', validateGuests);

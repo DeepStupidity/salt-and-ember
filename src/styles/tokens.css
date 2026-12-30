@@ -36,6 +36,8 @@
 }
 
 :root {
+  color-scheme: dark;
+
   /* Palette (§2) */
   --char: #16120F;
   --soot: #241E1A;
