@@ -74,15 +74,7 @@ initNav({
 });
 
 initHero({ reducedMotion });
-
-let railApi = null;
-initPlate({
-  reducedMotion,
-  onStageChange: (stage, visible) => {
-    railApi?.setPlateStage(stage, visible);
-  },
-});
-
+initPlate({ reducedMotion });
 initMenu();
 initLightbox({
   onToggle: (open) => {
@@ -93,7 +85,7 @@ initLightbox({
 });
 initForm();
 initReveals({ reducedMotion });
-railApi = initRail({ scrollToTarget });
+initRail({ scrollToTarget });
 
 // Refresh ScrollTrigger after fonts settle & on debounced resize/orientationchange (§9)
 if (document.fonts && document.fonts.ready) {

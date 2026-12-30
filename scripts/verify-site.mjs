@@ -133,7 +133,7 @@ try {
     // Plate Stage 1
     await scrollToY(page, plateBounds.top + Math.round(span * 0.02));
     await page.waitForTimeout(850);
-    const st1 = await page.textContent('[data-plate-counter]');
+    const st1 = await page.textContent('.plate__caption-item.is-active .plate__caption-heading');
     const p1File = `${vp.label}-plate-stage-1.png`;
     await page.screenshot({ path: path.join(SHOT_DIR, p1File) });
     report.screenshots.push(`docs/screenshots/${p1File}`);
@@ -141,7 +141,7 @@ try {
     // Plate Stage 4
     await scrollToY(page, plateBounds.top + Math.round(span * 0.45));
     await page.waitForTimeout(850);
-    const st4 = await page.textContent('[data-plate-counter]');
+    const st4 = await page.textContent('.plate__caption-item.is-active .plate__caption-heading');
     const p4File = `${vp.label}-plate-stage-4.png`;
     await page.screenshot({ path: path.join(SHOT_DIR, p4File) });
     report.screenshots.push(`docs/screenshots/${p4File}`);
@@ -149,7 +149,7 @@ try {
     // Plate Stage 8
     await scrollToY(page, plateBounds.top + Math.round(span * 0.96));
     await page.waitForTimeout(850);
-    const st8 = await page.textContent('[data-plate-counter]');
+    const st8 = await page.textContent('.plate__caption-item.is-active .plate__caption-heading');
     const p8File = `${vp.label}-plate-stage-8.png`;
     await page.screenshot({ path: path.join(SHOT_DIR, p8File) });
     report.screenshots.push(`docs/screenshots/${p8File}`);
@@ -157,20 +157,20 @@ try {
     // Scroll backwards to Stage 4 and Stage 1
     await scrollToY(page, plateBounds.top + Math.round(span * 0.45));
     await page.waitForTimeout(750);
-    const back4 = await page.textContent('[data-plate-counter]');
+    const back4 = await page.textContent('.plate__caption-item.is-active .plate__caption-heading');
     await scrollToY(page, plateBounds.top + Math.round(span * 0.02));
     await page.waitForTimeout(750);
-    const back1 = await page.textContent('[data-plate-counter]');
+    const back1 = await page.textContent('.plate__caption-item.is-active .plate__caption-heading');
 
     report.plateForwardsBackwards[vp.label] = {
       forward: [st1?.trim(), st4?.trim(), st8?.trim()],
       backward: [back4?.trim(), back1?.trim()],
       pass:
-        st1?.trim() === 'Stage 1 / 8' &&
-        st4?.trim() === 'Stage 4 / 8' &&
-        st8?.trim() === 'Stage 8 / 8' &&
-        back4?.trim() === 'Stage 4 / 8' &&
-        back1?.trim() === 'Stage 1 / 8',
+        st1?.trim() === 'The plate.' &&
+        st4?.trim() === 'The catch.' &&
+        st8?.trim() === 'Ember-roasted hake, 28.' &&
+        back4?.trim() === 'The catch.' &&
+        back1?.trim() === 'The plate.',
     };
 
     // Screenshot: Menu

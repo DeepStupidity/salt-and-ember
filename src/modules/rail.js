@@ -11,7 +11,6 @@ export function initRail({ scrollToTarget } = {}) {
   const rail = document.querySelector('[data-course-rail]');
   const fillDesktop = document.querySelector('[data-rail-fill]');
   const fillMobile = document.querySelector('[data-rail-mobile-fill]');
-  const stageBadge = document.querySelector('[data-rail-stage]');
   const ticks = rail ? [...rail.querySelectorAll('[data-rail-target]')] : [];
   const sections = [...document.querySelectorAll('[data-rail-section]')];
 
@@ -73,11 +72,5 @@ export function initRail({ scrollToTarget } = {}) {
     });
   });
 
-  function setPlateStage(stageNum, visible) {
-    if (!stageBadge) return;
-    stageBadge.textContent = `Stage ${stageNum} / 8`;
-    stageBadge.classList.toggle('is-visible', Boolean(visible));
-  }
-
-  return { setActive, setPlateStage, syncRail };
+  return { setActive, syncRail };
 }

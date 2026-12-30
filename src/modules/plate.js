@@ -35,9 +35,7 @@ export function initPlate({ reducedMotion = false, onStageChange = null } = {}) 
 
   const frameEls = [...pinEl.querySelectorAll('[data-plate-frame]')];
   const captionEls = [...pinEl.querySelectorAll('[data-plate-caption]')];
-  const stepBtns = [...pinEl.querySelectorAll('[data-plate-jump]')];
   const stackEl = pinEl.querySelector('[data-plate-stack]');
-  const counterEl = pinEl.querySelector('[data-plate-counter]');
   const progressEl = pinEl.querySelector('[data-plate-progress]');
 
   if (frameEls.length !== 8 || !stackEl) return null;
@@ -110,20 +108,6 @@ export function initPlate({ reducedMotion = false, onStageChange = null } = {}) 
   }
 
   let currentStage = 0;
-  let isInPlate = false;
-  let activeTrigger = null;
-
-  function syncStepButtons(activeIdx) {
-    stepBtns.forEach((btn, idx) => {
-      const match = idx === activeIdx;
-      btn.classList.toggle('is-active', match);
-      if (match) {
-        btn.setAttribute('aria-current', 'step');
-      } else {
-        btn.removeAttribute('aria-current');
-      }
-    });
-  }
 
   function setActiveCaption(nextIdx) {
     if (nextIdx === currentStage) return;
@@ -161,39 +145,12 @@ export function initPlate({ reducedMotion = false, onStageChange = null } = {}) 
         }
       );
     }
-
-    if (counterEl) {
-      counterEl.textContent = `Stage ${nextIdx + 1} / 8`;
-    }
-
-    syncStepButtons(nextIdx);
-
-    if (typeof onStageChange === 'function') {
-      onStageChange(nextIdx + 1, isInPlate);
-    }
   }
 
-  // Initialize caption 0 & step buttons cleanly
+  // Initialize caption 0 cleanly
   captionEls.forEach((el, idx) => {
     gsap.set(el, { opacity: idx === 0 ? 1 : 0, y: idx === 0 ? 0 : 18 });
     el.classList.toggle('is-active', idx === 0);
-  });
-  syncStepButtons(0);
-
-  // Interactive 8-step stage jump controls (desktop & mobile)
-  stepBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const idx = Number(btn.dataset.plateJump);
-      if (!Number.isInteger(idx) || idx < 0 || idx > 7 || !activeTrigger) return;
-      preloadDeferredFrames();
-      const progress = Math.min(0.995, Math.max(0.005, (idx + 0.15) / 7.6));
-      const targetY = activeTrigger.start + progress * (activeTrigger.end - activeTrigger.start);
-      if (window.__saltLenis) {
-        window.__saltLenis.scrollTo(targetY, { duration: 0.75 });
-      } else {
-        window.scrollTo({ top: targetY, behavior: 'smooth' });
-      }
-    });
   });
 
   // Build responsive pinned ScrollTrigger via gsap.matchMedia
@@ -211,12 +168,6 @@ export function initPlate({ reducedMotion = false, onStageChange = null } = {}) 
         scrub: 0.6,
         anticipatePin: 1,
         invalidateOnRefresh: true,
-        onToggle: (self) => {
-          isInPlate = self.isActive;
-          if (typeof onStageChange === 'function') {
-            onStageChange(currentStage + 1, isInPlate);
-          }
-        },
         onUpdate: (self) => {
           // Ensure deferred images start loading if user jumped straight here via anchor
           if (!preloadStarted && self.progress > 0) preloadDeferredFrames();
@@ -257,22 +208,15 @@ export function initPlate({ reducedMotion = false, onStageChange = null } = {}) 
       tl.fromTo(progressEl, { scaleX: 0 }, { scaleX: 1, duration: TOTAL, ease: 'none' }, 0);
     }
 
-    activeTrigger = tl.scrollTrigger;
     return tl;
   }
 
   mm.add('(min-width: 768px)', () => {
     buildTimeline('+=500%');
-    return () => {
-      activeTrigger = null;
-    };
   });
 
   mm.add('(max-width: 767px)', () => {
     buildTimeline('+=400%');
-    return () => {
-      activeTrigger = null;
-    };
   });
 
   return {

@@ -54,14 +54,6 @@
   gap: 0.35rem;
 }
 
-.plate__card-step {
-  font-size: var(--text-label);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--glow);
-  font-variant-numeric: tabular-nums;
-}
-
 .plate__card-title {
   font-family: var(--font-display);
   font-size: 1.5rem;
@@ -120,21 +112,6 @@
   gap: 0.75rem;
 }
 
-.plate__stage-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.plate__counter {
-  font-size: var(--text-label);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--glow);
-  font-variant-numeric: tabular-nums;
-}
-
 .plate__captions {
   position: relative;
   min-height: 10.5rem;
@@ -190,45 +167,6 @@
 
 .plate__meta-strip span:last-child {
   color: var(--ash);
-}
-
-.plate__steps {
-  display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  gap: 0.35rem;
-}
-
-.plate__step-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 36px;
-  padding: 0;
-  background-color: transparent;
-  border: 1px solid var(--rule);
-  border-radius: 2px;
-  font-family: var(--font-body);
-  font-size: var(--text-label);
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  font-variant-numeric: tabular-nums;
-  color: var(--ash);
-  cursor: pointer;
-  transition:
-    background-color var(--dur-fast) ease,
-    border-color var(--dur-fast) ease,
-    color var(--dur-fast) ease;
-}
-
-.plate__step-btn:hover {
-  border-color: var(--rule-strong);
-  color: var(--bone);
-}
-
-.plate__step-btn.is-active {
-  background-color: var(--ember);
-  border-color: var(--ember);
-  color: var(--char);
 }
 
 .plate__stage-hint {
@@ -328,28 +266,28 @@
     padding-bottom: 1.25rem;
   }
 
-  /* On mobile (<768px): square plate fills top half, copy/provenance/steps fill remainder cleanly */
+  /* On mobile (<768px): larger square plate on top with ember progress bar, clean copy & provenance below */
   .plate__visual-col {
     order: 1;
     width: 100%;
-    gap: 0.55rem;
+    gap: 0.65rem;
   }
 
   .plate__frame-wrap {
-    width: min(100%, 44svh);
-    max-height: 44svh;
+    width: min(100%, 50svh);
+    max-height: 50svh;
     aspect-ratio: 1 / 1;
   }
 
   .plate__progress {
-    width: min(100%, 44svh);
+    width: min(100%, 50svh);
   }
 
   .plate__copy-col {
     order: 2;
     min-height: 0;
     justify-content: space-between;
-    gap: 0.65rem;
+    gap: 0.75rem;
   }
 
   .plate__stage-top h2 {
@@ -361,24 +299,16 @@
   }
 
   .plate__caption-heading {
-    font-size: 1.5rem;
+    font-size: 1.625rem;
   }
 
   .plate__caption-body {
-    font-size: 0.96875rem;
+    font-size: 1rem;
   }
 
   .plate__meta-strip {
-    padding-block: 0.55rem;
-    font-size: 0.78125rem;
-  }
-
-  .plate__steps {
-    gap: 0.25rem;
-  }
-
-  .plate__step-btn {
-    min-height: 38px;
+    padding-block: 0.65rem;
+    font-size: 0.8125rem;
   }
 
   .plate__stage-hint {
